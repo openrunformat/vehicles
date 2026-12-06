@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-27T01:34:10Z",
+  "generatedAt": "2026-12-06T22:21:06Z",
   "source": "https://github.com/openrunformat/vehicles",
   "licence": "CC0-1.0",
   "models": [
@@ -1041,6 +1041,330 @@
               },
               "stock": null,
               "template": null
+            }
+          ]
+        }
+      ],
+      "attribution": []
+    },
+    {
+      "id": "porsche/911",
+      "uid": "01a24d52-7e07-73e9-b818-2ec01fd9b67c",
+      "make": {
+        "id": "porsche",
+        "name": "Porsche",
+        "external": [
+          {
+            "system": "wikidata",
+            "id": "Q40993",
+            "scope": "make"
+          }
+        ]
+      },
+      "name": "911",
+      "names": {
+        "en": "911",
+        "es": "911",
+        "ja": "911"
+      },
+      "external": [
+        {
+          "system": "wikidata",
+          "id": "Q219357",
+          "scope": "model"
+        }
+      ],
+      "variants": [
+        {
+          "id": "gt3-rs",
+          "name": "GT3 RS",
+          "names": {
+            "en": "GT3 RS",
+            "es": "GT3 RS",
+            "ja": "GT3 RS"
+          },
+          "generations": [
+            {
+              "id": "996",
+              "fullId": "porsche/911/gt3-rs@996",
+              "uid": "01a24d52-8b98-7ad3-8ba9-03c3518bfc37",
+              "name": "911 GT3 RS (996)",
+              "names": {
+                "en": "911 GT3 RS (996)",
+                "es": "911 GT3 RS (996)",
+                "ja": "911 GT3 RS (996)"
+              },
+              "years": {
+                "from": 2003,
+                "to": null
+              },
+              "stock": {
+                "wheelDiameterIn": 18,
+                "wheelTorqueNm": 130
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "997-1",
+              "fullId": "porsche/911/gt3-rs@997-1",
+              "uid": "01a24d52-8d95-7c59-acae-1938f4ed6854",
+              "name": "911 GT3 RS (997.1)",
+              "names": {
+                "en": "911 GT3 RS (997.1)",
+                "es": "911 GT3 RS (997.1)",
+                "ja": "911 GT3 RS (997.1)"
+              },
+              "years": {
+                "from": 2006,
+                "to": 2008
+              },
+              "stock": {
+                "wheelDiameterIn": 19,
+                "wheelFastening": "bolts"
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "997-2",
+              "fullId": "porsche/911/gt3-rs@997-2",
+              "uid": "01a24d52-8f94-7920-970c-048e4d6c6343",
+              "name": "911 GT3 RS (997.2)",
+              "names": {
+                "en": "911 GT3 RS (997.2)",
+                "es": "911 GT3 RS (997.2)",
+                "ja": "911 GT3 RS (997.2)"
+              },
+              "years": {
+                "from": 2009,
+                "to": 2011
+              },
+              "stock": {
+                "wheelDiameterIn": 19,
+                "wheelFastening": "centre-lock",
+                "wheelTorqueNm": 600
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "991-1",
+              "fullId": "porsche/911/gt3-rs@991-1",
+              "uid": "01a24d52-9207-7c4f-9f74-87bd00ae73fd",
+              "name": "911 GT3 RS (991.1)",
+              "names": {
+                "en": "911 GT3 RS (991.1)",
+                "es": "911 GT3 RS (991.1)",
+                "ja": "911 GT3 RS (991.1)"
+              },
+              "years": {
+                "from": 2015,
+                "to": 2016
+              },
+              "stock": {
+                "wheelDiameterFrontIn": 20,
+                "wheelDiameterRearIn": 21,
+                "wheelFastening": "centre-lock",
+                "wheelTorqueNm": 600
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "991-2",
+              "fullId": "porsche/911/gt3-rs@991-2",
+              "uid": "01a24d52-9474-704b-83a2-82a879ca0493",
+              "name": "911 GT3 RS (991.2)",
+              "names": {
+                "en": "911 GT3 RS (991.2)",
+                "es": "911 GT3 RS (991.2)",
+                "ja": "911 GT3 RS (991.2)"
+              },
+              "years": {
+                "from": 2018,
+                "to": null
+              },
+              "stock": {
+                "wheelDiameterFrontIn": 20,
+                "wheelDiameterRearIn": 21,
+                "wheelFastening": "centre-lock",
+                "wheelTorqueNm": 600
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "992-1",
+              "fullId": "porsche/911/gt3-rs@992-1",
+              "uid": "01a24d52-965f-712c-9bf1-e29bdaa82fa1",
+              "name": "911 GT3 RS (992.1)",
+              "names": {
+                "en": "911 GT3 RS (992.1)",
+                "es": "911 GT3 RS (992.1)",
+                "ja": "911 GT3 RS (992.1)"
+              },
+              "years": {
+                "from": 2022,
+                "to": null
+              },
+              "stock": {
+                "wheelDiameterFrontIn": 20,
+                "wheelDiameterRearIn": 21,
+                "wheelFastening": "centre-lock"
+              },
+              "template": "generic-track"
+            }
+          ]
+        },
+        {
+          "id": "gt3",
+          "name": "GT3",
+          "names": {
+            "en": "GT3",
+            "es": "GT3",
+            "ja": "GT3"
+          },
+          "generations": [
+            {
+              "id": "996",
+              "fullId": "porsche/911/gt3@996",
+              "uid": "01a24d52-9829-7b9d-8510-d91814986473",
+              "name": "911 GT3 (996)",
+              "names": {
+                "en": "911 GT3 (996)",
+                "es": "911 GT3 (996)",
+                "ja": "911 GT3 (996)"
+              },
+              "years": {
+                "from": 1999,
+                "to": 2005
+              },
+              "stock": {
+                "wheelDiameterIn": 18,
+                "wheelTorqueNm": 130
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "997-1",
+              "fullId": "porsche/911/gt3@997-1",
+              "uid": "01a24d52-99eb-7946-802e-df7cd0efd5c1",
+              "name": "911 GT3 (997.1)",
+              "names": {
+                "en": "911 GT3 (997.1)",
+                "es": "911 GT3 (997.1)",
+                "ja": "911 GT3 (997.1)"
+              },
+              "years": {
+                "from": 2006,
+                "to": 2008
+              },
+              "stock": {
+                "wheelDiameterIn": 19,
+                "wheelFastening": "bolts"
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "997-2",
+              "fullId": "porsche/911/gt3@997-2",
+              "uid": "01a24d52-9bb4-7197-bcb2-62e4ea22ba38",
+              "name": "911 GT3 (997.2)",
+              "names": {
+                "en": "911 GT3 (997.2)",
+                "es": "911 GT3 (997.2)",
+                "ja": "911 GT3 (997.2)"
+              },
+              "years": {
+                "from": 2009,
+                "to": 2011
+              },
+              "stock": {
+                "wheelDiameterIn": 19,
+                "wheelFastening": "centre-lock",
+                "wheelTorqueNm": 600
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "991-1",
+              "fullId": "porsche/911/gt3@991-1",
+              "uid": "01a24d52-9db6-7e12-b849-a7b91e477016",
+              "name": "911 GT3 (991.1)",
+              "names": {
+                "en": "911 GT3 (991.1)",
+                "es": "911 GT3 (991.1)",
+                "ja": "911 GT3 (991.1)"
+              },
+              "years": {
+                "from": 2013,
+                "to": null
+              },
+              "stock": {
+                "wheelDiameterIn": 20,
+                "wheelFastening": "centre-lock",
+                "wheelTorqueNm": 600
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "991-2",
+              "fullId": "porsche/911/gt3@991-2",
+              "uid": "01a24d52-9f87-7b32-9c63-aa26599a514e",
+              "name": "911 GT3 (991.2)",
+              "names": {
+                "en": "911 GT3 (991.2)",
+                "es": "911 GT3 (991.2)",
+                "ja": "911 GT3 (991.2)"
+              },
+              "years": {
+                "from": 2017,
+                "to": 2019
+              },
+              "stock": {
+                "wheelDiameterIn": 20,
+                "wheelFastening": "centre-lock",
+                "wheelTorqueNm": 600
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "992-1",
+              "fullId": "porsche/911/gt3@992-1",
+              "uid": "01a24d52-a156-7aa7-bae1-968646467e54",
+              "name": "911 GT3 (992.1)",
+              "names": {
+                "en": "911 GT3 (992.1)",
+                "es": "911 GT3 (992.1)",
+                "ja": "911 GT3 (992.1)"
+              },
+              "years": {
+                "from": 2021,
+                "to": 2024
+              },
+              "stock": {
+                "wheelDiameterFrontIn": 20,
+                "wheelDiameterRearIn": 21,
+                "wheelFastening": "centre-lock"
+              },
+              "template": "generic-track"
+            },
+            {
+              "id": "992-2",
+              "fullId": "porsche/911/gt3@992-2",
+              "uid": "01a24d52-a327-75b4-9d1d-a78e72253fa8",
+              "name": "911 GT3 (992.2)",
+              "names": {
+                "en": "911 GT3 (992.2)",
+                "es": "911 GT3 (992.2)",
+                "ja": "911 GT3 (992.2)"
+              },
+              "years": {
+                "from": 2024,
+                "to": null
+              },
+              "stock": {
+                "wheelDiameterFrontIn": 20,
+                "wheelDiameterRearIn": 21,
+                "wheelFastening": "centre-lock"
+              },
+              "template": "generic-track"
             }
           ]
         }
