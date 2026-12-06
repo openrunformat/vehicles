@@ -1,0 +1,305 @@
+{
+  "uid": "01a24d52-7e07-73e9-b818-2ec01fd9b67c",
+  "id": "porsche/911",
+  "make": {
+    "id": "porsche",
+    "name": "Porsche",
+    "external": [
+      { "system": "wikidata", "id": "Q40993", "scope": "make" }
+    ]
+  },
+  "name": "911",
+  "names": { "en": "911", "es": "911", "ja": "911" },
+  "external": [
+    { "system": "wikidata", "id": "Q219357", "scope": "model" }
+  ],
+  "variants": [
+    {
+      "id": "gt3-rs",
+      "name": "GT3 RS",
+      "names": { "en": "GT3 RS", "es": "GT3 RS", "ja": "GT3 RS" },
+      "generations": [
+        {
+          "id": "996",
+          "uid": "01a24d52-8b98-7ad3-8ba9-03c3518bfc37",
+          "name": "911 GT3 RS (996)",
+          "names": { "en": "911 GT3 RS (996)", "es": "911 GT3 RS (996)", "ja": "911 GT3 RS (996)" },
+          "years": { "from": 2003 },
+          "stock": { "wheelDiameterIn": 18, "wheelTorqueNm": 130 },
+          "template": "generic-track"
+        },
+        {
+          "id": "997-1",
+          "uid": "01a24d52-8d95-7c59-acae-1938f4ed6854",
+          "name": "911 GT3 RS (997.1)",
+          "names": { "en": "911 GT3 RS (997.1)", "es": "911 GT3 RS (997.1)", "ja": "911 GT3 RS (997.1)" },
+          "years": { "from": 2006, "to": 2008 },
+          "stock": { "wheelDiameterIn": 19, "wheelFastening": "bolts" },
+          "template": "generic-track"
+        },
+        {
+          "id": "997-2",
+          "uid": "01a24d52-8f94-7920-970c-048e4d6c6343",
+          "name": "911 GT3 RS (997.2)",
+          "names": { "en": "911 GT3 RS (997.2)", "es": "911 GT3 RS (997.2)", "ja": "911 GT3 RS (997.2)" },
+          "years": { "from": 2009, "to": 2011 },
+          "stock": { "wheelDiameterIn": 19, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "template": "generic-track"
+        },
+        {
+          "id": "991-1",
+          "uid": "01a24d52-9207-7c4f-9f74-87bd00ae73fd",
+          "name": "911 GT3 RS (991.1)",
+          "names": { "en": "911 GT3 RS (991.1)", "es": "911 GT3 RS (991.1)", "ja": "911 GT3 RS (991.1)" },
+          "years": { "from": 2015, "to": 2016 },
+          "stock": { "wheelDiameterFrontIn": 20, "wheelDiameterRearIn": 21, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "template": "generic-track"
+        },
+        {
+          "id": "991-2",
+          "uid": "01a24d52-9474-704b-83a2-82a879ca0493",
+          "name": "911 GT3 RS (991.2)",
+          "names": { "en": "911 GT3 RS (991.2)", "es": "911 GT3 RS (991.2)", "ja": "911 GT3 RS (991.2)" },
+          "years": { "from": 2018 },
+          "stock": { "wheelDiameterFrontIn": 20, "wheelDiameterRearIn": 21, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "template": "generic-track"
+        },
+        {
+          "id": "992-1",
+          "uid": "01a24d52-965f-712c-9bf1-e29bdaa82fa1",
+          "name": "911 GT3 RS (992.1)",
+          "names": { "en": "911 GT3 RS (992.1)", "es": "911 GT3 RS (992.1)", "ja": "911 GT3 RS (992.1)" },
+          "years": { "from": 2022 },
+          "stock": { "wheelDiameterFrontIn": 20, "wheelDiameterRearIn": 21, "wheelFastening": "centre-lock" },
+          "template": "generic-track"
+        }
+      ]
+    },
+    {
+      "id": "gt3",
+      "name": "GT3",
+      "names": { "en": "GT3", "es": "GT3", "ja": "GT3" },
+      "generations": [
+        {
+          "id": "996",
+          "uid": "01a24d52-9829-7b9d-8510-d91814986473",
+          "name": "911 GT3 (996)",
+          "names": { "en": "911 GT3 (996)", "es": "911 GT3 (996)", "ja": "911 GT3 (996)" },
+          "years": { "from": 1999, "to": 2005 },
+          "stock": { "wheelDiameterIn": 18, "wheelTorqueNm": 130 },
+          "template": "generic-track"
+        },
+        {
+          "id": "997-1",
+          "uid": "01a24d52-99eb-7946-802e-df7cd0efd5c1",
+          "name": "911 GT3 (997.1)",
+          "names": { "en": "911 GT3 (997.1)", "es": "911 GT3 (997.1)", "ja": "911 GT3 (997.1)" },
+          "years": { "from": 2006, "to": 2008 },
+          "stock": { "wheelDiameterIn": 19, "wheelFastening": "bolts" },
+          "template": "generic-track"
+        },
+        {
+          "id": "997-2",
+          "uid": "01a24d52-9bb4-7197-bcb2-62e4ea22ba38",
+          "name": "911 GT3 (997.2)",
+          "names": { "en": "911 GT3 (997.2)", "es": "911 GT3 (997.2)", "ja": "911 GT3 (997.2)" },
+          "years": { "from": 2009, "to": 2011 },
+          "stock": { "wheelDiameterIn": 19, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "template": "generic-track"
+        },
+        {
+          "id": "991-1",
+          "uid": "01a24d52-9db6-7e12-b849-a7b91e477016",
+          "name": "911 GT3 (991.1)",
+          "names": { "en": "911 GT3 (991.1)", "es": "911 GT3 (991.1)", "ja": "911 GT3 (991.1)" },
+          "years": { "from": 2013 },
+          "stock": { "wheelDiameterIn": 20, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "template": "generic-track"
+        },
+        {
+          "id": "991-2",
+          "uid": "01a24d52-9f87-7b32-9c63-aa26599a514e",
+          "name": "911 GT3 (991.2)",
+          "names": { "en": "911 GT3 (991.2)", "es": "911 GT3 (991.2)", "ja": "911 GT3 (991.2)" },
+          "years": { "from": 2017, "to": 2019 },
+          "stock": { "wheelDiameterIn": 20, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "template": "generic-track"
+        },
+        {
+          "id": "992-1",
+          "uid": "01a24d52-a156-7aa7-bae1-968646467e54",
+          "name": "911 GT3 (992.1)",
+          "names": { "en": "911 GT3 (992.1)", "es": "911 GT3 (992.1)", "ja": "911 GT3 (992.1)" },
+          "years": { "from": 2021, "to": 2024 },
+          "stock": { "wheelDiameterFrontIn": 20, "wheelDiameterRearIn": 21, "wheelFastening": "centre-lock" },
+          "template": "generic-track"
+        },
+        {
+          "id": "992-2",
+          "uid": "01a24d52-a327-75b4-9d1d-a78e72253fa8",
+          "name": "911 GT3 (992.2)",
+          "names": { "en": "911 GT3 (992.2)", "es": "911 GT3 (992.2)", "ja": "911 GT3 (992.2)" },
+          "years": { "from": 2024 },
+          "stock": { "wheelDiameterFrontIn": 20, "wheelDiameterRearIn": 21, "wheelFastening": "centre-lock" },
+          "template": "generic-track"
+        }
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "id": "porsche-gt3-presskit-2024",
+      "method": "official",
+      "source": "Porsche AG, The new Porsche 911 GT3 (press kit, 2024), Porsche Newsroom",
+      "url": "https://newsroom.porsche.com/dam/jcr:94dbeef5-0a13-4fd2-95e7-9f05de55d62d/PAG_Porsche_911_GT3_EN.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "History of the 911 GT3: the first GT3 (996.1) unveiled in March 1999; model update of the 996 generation in 2003; 997 generation in 2006; model update in 2009, when centre-lock wheels became standard; 991.1 generation in 2013; model update of the 991 generation in 2017; 992 generation; 992.2 generation in 2024. Start years of every GT3 generation except 992.1. The 992.2 GT3 has forged centre-lock wheels, 20 inches at the front and 21 at the rear: wheel diameters 20 front and 21 rear and centre-lock fastening for gt3@992-2."
+    },
+    {
+      "id": "porsche-gt3-presskit-2021",
+      "method": "official",
+      "source": "Porsche AG, The new 911 GT3 (press kit, 2021), Porsche Newsroom",
+      "url": "https://newsroom.porsche.com/dam/jcr:fe2fb6d3-d0e3-44d8-8f2d-d82a66674718/PAG-911-GT3-RS-EN.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "Press kit of the 992 generation 911 GT3 (the file name says GT3 RS, the content is the GT3 kit). Delivery set for May 2021: start of gt3@992-1. Different wheel sizes on the front and rear axles for the first time on a GT3, 20 inches at the front and 21 at the rear, with a centre-lock wheel nut: wheel diameters 20 front and 21 rear and centre-lock fastening for gt3@992-1. No tightening torque is given. Its history section dates the GT3 generations 1999, 2003, 2006, 2009, 2013 and 2017."
+    },
+    {
+      "id": "porsche-gt3-rs-presskit-2022",
+      "method": "official",
+      "source": "Porsche, The new Porsche 911 GT3 RS (992) press kit (2022), History: The predecessors, Porsche Newsroom",
+      "url": "https://newsroom.porsche.com/dam/jcr:46a23375-e7ee-4507-a577-d9761b784d33/992%20911%20GT3%20RS%20Press%20Kit%201.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "Predecessors of the 911 GT3 RS: 911 (996) GT3 RS, 2003; 911 (997) GT3 RS, 2006; 911 (997 II) GT3 RS, 2009; 911 (997 II) GT3 RS 4.0, 2011, the third GT3 RS development stage of the 997, limited to 600 units; 911 (991) GT3 RS, 2015; then the 991 II GT3 RS. Start years of gt3-rs@996, 997-1, 997-2 and 991-1. The GT3 RS 4.0 is part of gt3-rs@997-2: Porsche presents it as a development stage of the 997 II GT3 RS on the same chassis. The 992 GT3 RS has forged centre-lock wheels with 275/35 R 20 tyres at the front and 335/30 R 21 at the rear: wheel diameters 20 front and 21 rear and centre-lock fastening for gt3-rs@992-1."
+    },
+    {
+      "id": "porsche-gt3-rs-2018",
+      "method": "official",
+      "source": "Porsche AG, A clear focus on motorsport: the new Porsche 911 GT3 RS (press release, 6 March 2018), Porsche Newsroom",
+      "url": "https://newsroom.porsche.com/en/products/porsche-911-gt3-rs-world-premiere-motorsport-naturally-aspired-engine-geneva-motor-show-weissach-aerodynamics-interior-chassis-technology-clubsport-14896.html",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "991.2 GT3 RS presented at the 2018 Geneva Motor Show, launched in Germany from mid-April 2018: start of gt3-rs@991-2. 20-inch wheels at the front and 21-inch at the rear. No end of production found in an official source, so the generation is left open."
+    },
+    {
+      "id": "porsche-gt3-rs-2022",
+      "method": "official",
+      "source": "Porsche AG, Purpose-built for performance: the new Porsche 911 GT3 RS (press release, 17 August 2022), Porsche Newsroom",
+      "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "World premiere of the 992 GT3 RS, available to order from August 2022: start of gt3-rs@992-1, which is still built. Forged light-alloy centre-lock wheels as standard, with 275/35 R 20 tyres at the front and 335/30 R21 at the rear. No tightening torque is given for the 992 generation in the sources found, so none is recorded for gt3@992-1, gt3@992-2 and gt3-rs@992-1."
+    },
+    {
+      "id": "porsche-wheels-996-gt3-2000",
+      "method": "official",
+      "source": "Porsche AG, Manufacturer's Certificate 67/20, Approved Tires and Wheels, 911 GT3 (996), model years 2000 to 2001, as filed with NHTSA",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10198975-0001.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "Every approved wheel of the first 996 GT3 is an 18-inch wheel: stock wheel diameter 18 inches for gt3@996. Wheel mounting tightening torque 130 Nm. The bulletin does not say whether the wheels are held by bolts or by nuts, so the fastening is left out."
+    },
+    {
+      "id": "porsche-wheels-996-gt3-2004",
+      "method": "official",
+      "source": "Porsche AG, Manufacturer's Certificate 68/20, Approved Tires and Wheels, 911 GT3 (996) / 911 GT3 RS (996), model years 2004 to 2005, as filed with NHTSA",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10198976-0001.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "18-inch GT3 wheel (8.5 J x 18 front, 11 J x 18 rear) and only 18-inch approved wheels for the 996 GT3 and GT3 RS of model years 2004 and 2005: stock wheel diameter 18 inches for gt3@996 and gt3-rs@996. The bulletin covers the GT3 and the GT3 RS together, so it does not date the end of the GT3 RS; gt3-rs@996 is left open. Wheel mounting tightening torque 130 Nm for gt3@996 and gt3-rs@996; the bulletin does not say whether bolts or nuts hold the wheels, so the fastening is left out."
+    },
+    {
+      "id": "porsche-wheels-997-gt3-2007",
+      "method": "official",
+      "source": "Porsche AG, Manufacturer's Certificate 77/21, Approved Summer Tires, Wheels and Spacers, 911 GT3 (997) / 911 GT3 RS (997), model years 2007 to 2008, as filed with NHTSA",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10203035-0001.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "19-inch GT3 wheels (8.5 J x 19 front, 12 J x 19 rear) fixed with wheel bolts on the GT3 and GT3 RS: stock wheel diameter 19 inches and fastening by bolts for gt3@997-1 and gt3-rs@997-1. The tightening torque depends on the bolt finish (130 Nm for silver wheel bolts, 160 Nm for black ones), so no single torque is recorded. Last model year 2008, followed by the 2009 model update (porsche-gt3-presskit-2024): end of both 997-1 generations in 2008. The bolt pattern is not given in this or another official source found, so it is left out."
+    },
+    {
+      "id": "porsche-wheels-997-gt3-2010",
+      "method": "official",
+      "source": "Porsche AG, Manufacturer's Certificate 80/21 (revision of 2024), Approved Summer Tires and Wheels, 911 GT3 (997) / 911 GT3 RS (997), model years 2010 to 2011, as filed with NHTSA",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11005769-0001.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "19-inch GT3 wheels with central lock on the GT3 (8.5 J x 19 front, 12 J x 19 rear) and the GT3 RS (9 J x 19 front, 12 J x 19 rear): stock wheel diameter 19 inches for gt3@997-2 and gt3-rs@997-2. Last model year 2011: end of both 997-2 generations. Wheel mounting tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@997-2 and gt3-rs@997-2. Centre-lock wheels have no bolt pattern, so none is recorded from 997-2 on."
+    },
+    {
+      "id": "porsche-wheels-991-gt3-2014",
+      "method": "official",
+      "source": "Porsche AG, Technical Information 03/15, Approved Wheels and Tires, 911 GT3 (991) / 911 GT3 RS (991), model years 2014 to 2016, as filed with NHTSA",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2015/SB-10074881-3639.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "20-inch GT3 wheel with central lock (9 J x 20 front, 12 J x 20 rear): stock wheel diameter 20 inches for gt3@991-1. The 991 GT3 RS has 265/35 ZR 20 tyres on 9.5 J x 20 wheels at the front and 325/30 ZR 21 tyres on 21-inch GT3 RS wheels with central lock (12.5 J x 21) at the rear: wheel diameters 20 front and 21 rear for gt3-rs@991-1. Tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@991-1 and gt3-rs@991-1. Model years are not production years, and no calendar end of the 991.1 GT3 was found, so gt3@991-1 is left open."
+    },
+    {
+      "id": "porsche-wheels-991-2-gt3-2018",
+      "method": "official",
+      "source": "Porsche AG, Technical Information 37/19, Approved Wheels and Tires, 991 II 911 GT2 RS / 911 GT3 RS / 911 GT3 / 911 Touring / 911 Speedster, model year 2018 on, as filed with NHTSA",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10173007-0001.pdf",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "20-inch GT3 wheel with central lock (9.0 J x 20 front, 12.0 J x 20 rear): stock wheel diameter 20 inches for gt3@991-2. 20-inch and 21-inch GT3 RS wheels with central lock (9.5 J x 20 front, 12.5 J x 21 rear): wheel diameters 20 front and 21 rear for gt3-rs@991-2. Wheel mounting using central wheel lock, tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@991-2 and gt3-rs@991-2."
+    },
+    {
+      "id": "evo-996-gt3",
+      "method": "published",
+      "source": "evo, Porsche 911 GT3 (996, 1999-2005) review (27 September 2024)",
+      "url": "https://www.evo.co.uk/porsche/911-gt3/203241/history-of-the-porsche-911-gt3-driving-the-original-20-years-on",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "The 996 GT3 was built from 1999 to 2005, the first version until 2001 and the updated version from 2003: end of gt3@996 in 2005. Both versions are one generation here, as they share the 996 chassis."
+    },
+    {
+      "id": "evo-997-gt3",
+      "method": "published",
+      "source": "evo, Porsche 911 GT3 (997, 2006 - 2011): the ultimate modern classic? (21 October 2024)",
+      "url": "https://www.evo.co.uk/porsche/911-gt3/6503/porsche-911-gt3-997-2006-2011-the-ultimate-modern-classic",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "The 997 GT3 was built from 2006 to 2011, with the facelifted car from 2009: end of gt3@997-2 in 2011."
+    },
+    {
+      "id": "evo-991-gt3",
+      "method": "published",
+      "source": "evo, Used Porsche 911 GT3 (991, 2013-2019) review (17 March 2026)",
+      "url": "https://www.evo.co.uk/porsche/911-gt3/14410/used-porsche-911-gt3-991-2013-2019-review-specs-and-buying-guide",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "The 991 GT3 was built from 2013 to 2019, the updated 991.2 from 2017: end of gt3@991-2 in 2019."
+    },
+    {
+      "id": "evo-991-1-gt3-rs",
+      "method": "published",
+      "source": "evo, Porsche 911 GT3 RS (991.1, 2015-16): Stuttgart's answer to the McLaren 675LT",
+      "url": "https://www.evo.co.uk/porsche/911-gt3-rs/16526/porsche-911-gt3-rs-9911-2015-16-stuttgarts-answer-to-the-mclaren-675lt",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "The 991.1 GT3 RS was built in 2015 and 2016: end of gt3-rs@991-1 in 2016."
+    },
+    {
+      "id": "evo-992-1-gt3",
+      "method": "published",
+      "source": "evo, Used Porsche 911 GT3 (992.1, 2021-2024): review, history, specs and buying guide",
+      "url": "https://www.evo.co.uk/porsche/911-gt3/203766/used-porsche-911-gt3-9921-2021-2024-review-history-specs-and-buying-guide",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "The 992.1 GT3 was built from 2021 to 2024: end of gt3@992-1, followed by the 992.2 GT3 in 2024."
+    },
+    {
+      "id": "wikidata",
+      "method": "published",
+      "source": "Wikidata: Porsche (Q40993), Porsche 911 (Q219357), Porsche 911 GT3 (Q1756139), Porsche 996 (Q936953), Porsche 997 (Q1338466), Porsche 991 (Q704234), Porsche 992 (Q59261378)",
+      "url": "https://www.wikidata.org/wiki/Q219357",
+      "licence": "CC0-1.0",
+      "contributor": "Open Run Format maintainers",
+      "date": "2026-12-06",
+      "notes": "External ids of the make and the model; the generation ids follow Porsche's type numbers (996, 997, 991, 992) and the .1/.2 model updates Porsche uses for 997, 991 and 992. The GT3 has its own item, not linked here."
+    }
+  ]
+}
