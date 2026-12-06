@@ -6,7 +6,8 @@ every file must be useful to many people, so the rules below are strict.
 ## What belongs here
 
 - **Production models** with facts from the factory that anyone can check in a public source: wheel bolt pattern, hub
-  bore, stock wheel diameter, drive modes. Only what you can cite; leave out anything you cannot.
+  bore, stock wheel diameters, how the wheels are fastened and their tightening torque, drive modes. Only what you can
+  cite; leave out anything you cannot.
 - **Templates**: the list of setup parameters that suits a kind of car (generic: street, track) or a production model
   generation (with `appliesTo`).
 - **Generic modifications**: packages that add, change or remove parameters for a kind of change any car can have
@@ -38,8 +39,35 @@ every file must be useful to many people, so the rules below are strict.
 - Generate every `uid` (model and generations) with `dotnet run --project tools/OrfVehicles -- uid`. **A uid never
   changes**, not even when an id is renamed.
 - Every model file of a make repeats the same `make` block (`id`, `name`, `external`).
-- `stock` holds only facts of the production car, in the units of the field names (`hubBoreMm` in millimetres,
-  `wheelDiameterIn` in inches; `boltPattern` as `<studs>x<pitch circle diameter in mm>`, for example `5x114.3`).
+- `stock` holds only facts of the production car, in the units of the field names:
+
+  | Field | Unit and form | Rules |
+  |---|---|---|
+  | `boltPattern` | `<studs>x<pitch circle diameter in mm>`, for example `5x114.3` | Not with `wheelFastening: "centre-lock"` (finding `wheel-fastening`) |
+  | `hubBoreMm` | millimetres | |
+  | `wheelDiameterIn` | inches, over 0 and up to 30 | Same diameter on both axles |
+  | `wheelDiameterFrontIn`, `wheelDiameterRearIn` | inches, over 0 and up to 30 | Different diameters front and rear: both together, never with `wheelDiameterIn`, and not equal (finding `wheel-diameter`) |
+  | `wheelFastening` | `bolts` (wheel bolts into the hub), `nuts` (nuts on studs) or `centre-lock` (one central nut) | |
+  | `wheelTorqueNm` | newton metres, over 0 and up to 1000 | The factory tightening torque of the bolts, nuts or central nut |
+
+  A car with staggered wheels keeps `wheelDiameterIn` out, so that an application that does not know the per-axle
+  fields sees no diameter rather than a wrong one. For example, a generation with 20-inch front and 21-inch rear
+  centre-lock wheels:
+
+  ```json
+  "stock": {
+    "wheelDiameterFrontIn": 20,
+    "wheelDiameterRearIn": 21,
+    "wheelFastening": "centre-lock",
+    "wheelTorqueNm": 600
+  }
+  ```
+
+  and one with 18-inch wheels held by five nuts on studs:
+
+  ```json
+  "stock": { "boltPattern": "5x114.3", "wheelDiameterIn": 18, "wheelFastening": "nuts", "wheelTorqueNm": 108 }
+  ```
 - `template` names the template in `templates/` that suits the generation, when there is one.
 
 ## Templates and modifications

@@ -88,6 +88,10 @@
             "boltPattern": { "type": "string" },
             "hubBoreMm": { "type": "number" },
             "wheelDiameterIn": { "type": "number" },
+            "wheelDiameterFrontIn": { "type": "number" },
+            "wheelDiameterRearIn": { "type": "number" },
+            "wheelFastening": { "enum": ["bolts", "nuts", "centre-lock"] },
+            "wheelTorqueNm": { "type": "number" },
             "driveModes": {
               "type": "array",
               "items": {

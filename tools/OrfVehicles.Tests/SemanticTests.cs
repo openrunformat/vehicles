@@ -209,6 +209,92 @@ public class SemanticTests
         Assert.Contains(findings, f => f.Code == "years" && f.Path == "/variants/0/generations/0/years/to");
     }
 
+    private const string Stock0 = "/variants/0/generations/0/stock";
+
+    private static IReadOnlyList<Finding> ValidateStock(Action<JsonObject> mutate) =>
+        Validate((TestRegistry.Model, ModelWith(j => mutate(Gen(j, 0)["stock"]!.AsObject()))));
+
+    [Fact]
+    public void Diametros_delantero_y_trasero_distintos_son_validos() =>
+        Assert.Empty(ValidateStock(s =>
+        {
+            s.Remove("wheelDiameterIn");
+            s["wheelDiameterFrontIn"] = 20;
+            s["wheelDiameterRearIn"] = 21;
+        }));
+
+    [Theory]
+    [InlineData("wheelDiameterFrontIn")]
+    [InlineData("wheelDiameterRearIn")]
+    public void Diametro_por_eje_junto_al_comun(string field)
+    {
+        var f = Assert.Single(ValidateStock(s => s[field] = 18));
+        Assert.Equal("wheel-diameter", f.Code);
+        Assert.Equal($"{Stock0}/{field}", f.Path);
+    }
+
+    [Theory]
+    [InlineData("wheelDiameterFrontIn")]
+    [InlineData("wheelDiameterRearIn")]
+    public void Diametro_de_un_solo_eje(string field)
+    {
+        var f = Assert.Single(ValidateStock(s =>
+        {
+            s.Remove("wheelDiameterIn");
+            s[field] = 18;
+        }));
+        Assert.Equal("wheel-diameter", f.Code);
+        Assert.Equal($"{Stock0}/{field}", f.Path);
+    }
+
+    [Fact]
+    public void Diametros_por_eje_iguales_usan_el_comun()
+    {
+        var f = Assert.Single(ValidateStock(s =>
+        {
+            s.Remove("wheelDiameterIn");
+            s["wheelDiameterFrontIn"] = 19;
+            s["wheelDiameterRearIn"] = 19;
+        }));
+        Assert.Equal("wheel-diameter", f.Code);
+        Assert.Equal($"{Stock0}/wheelDiameterRearIn", f.Path);
+    }
+
+    [Theory]
+    [InlineData("bolts")]
+    [InlineData("nuts")]
+    public void Tornillos_o_tuercas_con_patron(string fastening) =>
+        Assert.Empty(ValidateStock(s =>
+        {
+            s["wheelFastening"] = fastening;
+            s["wheelTorqueNm"] = 120;
+        }));
+
+    [Fact]
+    public void Tuerca_central_sin_patron_es_valida() =>
+        Assert.Empty(ValidateStock(s =>
+        {
+            s.Remove("boltPattern");
+            s["wheelFastening"] = "centre-lock";
+            s["wheelTorqueNm"] = 600;
+        }));
+
+    [Fact]
+    public void Tuerca_central_con_patron()
+    {
+        var f = Assert.Single(ValidateStock(s => s["wheelFastening"] = "centre-lock"));
+        Assert.Equal("wheel-fastening", f.Code);
+        Assert.Equal($"{Stock0}/boltPattern", f.Path);
+    }
+
+    [Fact]
+    public void Tuerca_central_con_diametro_de_buje_es_valida() =>
+        Assert.Empty(ValidateStock(s =>
+        {
+            s.Remove("boltPattern");
+            s["wheelFastening"] = "centre-lock";
+        }));
+
     [Fact]
     public void Procedencia_oficial_sin_fuente()
     {
