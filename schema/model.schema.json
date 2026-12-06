@@ -85,6 +85,10 @@
         "boltPattern": { "type": "string", "pattern": "^[3-8]x[1-9][0-9]{1,2}(\\.[0-9]+)?$" },
         "hubBoreMm": { "type": "number", "exclusiveMinimum": 0, "maximum": 300 },
         "wheelDiameterIn": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+        "wheelDiameterFrontIn": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+        "wheelDiameterRearIn": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+        "wheelFastening": { "enum": ["bolts", "nuts", "centre-lock"] },
+        "wheelTorqueNm": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
         "driveModes": {
           "type": "array",
           "items": {

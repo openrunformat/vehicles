@@ -2,7 +2,7 @@
 
 An open registry of production vehicle models and of setup templates and modifications for
 [Open Run Format](https://github.com/openrunformat/spec). Each model generation has a stable, human-readable id and a
-permanent `uid`, a few checkable stock facts (wheel fitment, drive modes) and, when there is one, the template of
+permanent `uid`, a few checkable stock facts (wheel fitment and fastening, drive modes) and, when there is one, the template of
 setup parameters that suits it. Applications use the registry to propose the parameters of a car's setup sheet and to
 link a setup to the model it was made for, whatever application wrote it.
 
@@ -77,6 +77,8 @@ Each problem is reported as `<file>:<JSON pointer>: <code>: <message>`. The code
 | `duplicate-uid` | A uid appears more than once |
 | `uid-not-v7` | A uid is not a UUID version 7 |
 | `years` | A generation ends before it starts |
+| `wheel-diameter` | `wheelDiameterIn` together with a per-axle diameter, only one of `wheelDiameterFrontIn` and `wheelDiameterRearIn`, or both equal |
+| `wheel-fastening` | `boltPattern` on centre-lock wheels |
 | `provenance` | A source is repeated, cannot be checked, or has an incompatible licence or no attribution |
 | `system-unknown` | An external id names a system not listed in `schema/systems.json` |
 | `external-pattern` | An external id does not follow the pattern of its system |

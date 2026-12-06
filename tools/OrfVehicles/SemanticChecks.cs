@@ -88,6 +88,8 @@ internal static partial class SemanticChecks
                 var years = gen["years"]!.AsObject();
                 if (years["to"] is { } to && to.GetValue<double>() < years["from"]!.GetValue<double>())
                     Add($"{gp}/years/to", "years", "'to' must not be before 'from'.");
+                if (gen["stock"] is JsonObject stock)
+                    CheckWheels(stock, $"{gp}/stock", Add);
                 var modes = gen["stock"]?["driveModes"] as JsonArray ?? [];
                 var modeIds = new HashSet<string>(StringComparer.Ordinal);
                 for (int mi = 0; mi < modes.Count; mi++)
@@ -99,6 +101,29 @@ internal static partial class SemanticChecks
         CheckExternal(Arr(make, "external"), "/make/external", systems, Add);
         CheckExternal(Arr(j, "external"), "/external", systems, Add);
         CheckProvenance(j, Add);
+    }
+
+    /// <summary>
+    /// Wheel facts the schema cannot tie together: one diameter for both axles or one per axle, and no bolt pattern on
+    /// centre-lock wheels.
+    /// </summary>
+    private static void CheckWheels(JsonObject stock, string sp, Action<string, string, string> add)
+    {
+        var both = stock["wheelDiameterIn"] is not null;
+        var front = stock["wheelDiameterFrontIn"];
+        var rear = stock["wheelDiameterRearIn"];
+        if (both && (front is not null || rear is not null))
+            add(front is not null ? $"{sp}/wheelDiameterFrontIn" : $"{sp}/wheelDiameterRearIn", "wheel-diameter",
+                "Use either 'wheelDiameterIn' (same diameter on both axles) or 'wheelDiameterFrontIn' and 'wheelDiameterRearIn', not both.");
+        else if (front is null != rear is null)
+            add(front is null ? $"{sp}/wheelDiameterRearIn" : $"{sp}/wheelDiameterFrontIn", "wheel-diameter",
+                "'wheelDiameterFrontIn' and 'wheelDiameterRearIn' go together; give both or neither.");
+        else if (front is not null && front.GetValue<double>() == rear!.GetValue<double>())
+            add($"{sp}/wheelDiameterRearIn", "wheel-diameter",
+                "Front and rear diameters are equal; use 'wheelDiameterIn' instead.");
+
+        if (Str(stock, "wheelFastening") == "centre-lock" && stock["boltPattern"] is not null)
+            add($"{sp}/boltPattern", "wheel-fastening", "Centre-lock wheels have no bolt pattern; remove 'boltPattern'.");
     }
 
     private static void CheckUid(JsonObject owner, string path, Action<string, string, string> add)

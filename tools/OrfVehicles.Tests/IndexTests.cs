@@ -8,6 +8,10 @@ public class IndexTests
 {
     private static readonly DateTimeOffset GeneratedAt = new(2026, 11, 7, 10, 0, 0, TimeSpan.Zero);
 
+    // The schema registers its $id globally: build it once.
+    private static readonly Lazy<JsonSchema> IndexSchema = new(() =>
+        JsonSchema.FromText(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "schema", "index.schema.json"))));
+
     private static string Golden => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "expected-index.json"));
 
     [Fact]
@@ -16,8 +20,33 @@ public class IndexTests
         var index = IndexBuilder.Build(TestRegistry.Create(), GeneratedAt);
         Assert.Equal(Golden, index);
 
-        var schema = JsonSchema.FromText(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "schema", "index.schema.json")));
+        var schema = IndexSchema.Value;
         using var doc = JsonDocument.Parse(index);
+        Assert.True(schema.Evaluate(doc.RootElement).IsValid);
+    }
+
+    [Fact]
+    public void Indice_lleva_diametros_por_eje_y_fijacion()
+    {
+        var model = TestRegistry.With(TestRegistry.Model, j =>
+        {
+            var stock = j["variants"]![0]!["generations"]![0]!["stock"]!.AsObject();
+            stock.Remove("boltPattern");
+            stock.Remove("wheelDiameterIn");
+            stock["wheelDiameterFrontIn"] = 20;
+            stock["wheelDiameterRearIn"] = 21;
+            stock["wheelFastening"] = "centre-lock";
+            stock["wheelTorqueNm"] = 600;
+        });
+        var text = IndexBuilder.Build(TestRegistry.Create((TestRegistry.Model, model)), GeneratedAt);
+        var stock = JsonNode.Parse(text)!["models"]![0]!["variants"]![0]!["generations"]![0]!["stock"]!;
+        Assert.Equal(20, stock["wheelDiameterFrontIn"]!.GetValue<int>());
+        Assert.Equal(21, stock["wheelDiameterRearIn"]!.GetValue<int>());
+        Assert.Equal("centre-lock", stock["wheelFastening"]!.GetValue<string>());
+        Assert.Equal(600, stock["wheelTorqueNm"]!.GetValue<int>());
+
+        var schema = IndexSchema.Value;
+        using var doc = JsonDocument.Parse(text);
         Assert.True(schema.Evaluate(doc.RootElement).IsValid);
     }
 

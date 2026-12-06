@@ -64,6 +64,34 @@ public class StructureTests
         Assert.DoesNotContain(Validate((TestRegistry.Model, model)), f => f.Code == "schema");
     }
 
+    [Theory]
+    [InlineData("wheelFastening", "\"studs\"")]
+    [InlineData("wheelFastening", "\"center-lock\"")]
+    [InlineData("wheelTorqueNm", "0")]
+    [InlineData("wheelTorqueNm", "-120")]
+    [InlineData("wheelTorqueNm", "1001")]
+    [InlineData("wheelTorqueNm", "\"120\"")]
+    [InlineData("wheelDiameterFrontIn", "0")]
+    [InlineData("wheelDiameterFrontIn", "31")]
+    [InlineData("wheelDiameterRearIn", "0")]
+    [InlineData("wheelDiameterRearIn", "31")]
+    public void Datos_de_rueda_fuera_de_rango_son_hallazgo_de_esquema(string field, string value)
+    {
+        var model = TestRegistry.With(TestRegistry.Model, j => j["variants"]![0]!["generations"]![0]!["stock"]![field] = JsonNode.Parse(value));
+        var findings = Validate((TestRegistry.Model, model));
+        Assert.Contains(findings, f => f.Code == "schema" && f.Path == $"/variants/0/generations/0/stock/{field}");
+    }
+
+    [Theory]
+    [InlineData("wheelTorqueNm", "1000")]
+    [InlineData("wheelTorqueNm", "0.5")]
+    [InlineData("wheelFastening", "\"nuts\"")]
+    public void Datos_de_rueda_en_el_limite_son_validos(string field, string value)
+    {
+        var model = TestRegistry.With(TestRegistry.Model, j => j["variants"]![0]!["generations"]![0]!["stock"]![field] = JsonNode.Parse(value));
+        Assert.Empty(Validate((TestRegistry.Model, model)));
+    }
+
     [Fact]
     public void Json_roto_es_hallazgo_json()
     {
