@@ -39,6 +39,7 @@ public static class RegistryValidator
         foreach (var setup in setups)
             SemanticChecks.CheckSetup(setup, findings);
         SemanticChecks.CheckRegistry(models, setups, findings);
+        SemanticChecks.CheckTyreModels(root, models, findings);
         SemanticChecks.CheckComposition(setups, findings, SemanticChecks.DefaultCompose);
 
         return findings

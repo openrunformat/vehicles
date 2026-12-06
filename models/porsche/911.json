@@ -25,7 +25,22 @@
           "name": "911 GT3 RS (996)",
           "names": { "en": "911 GT3 RS (996)", "es": "911 GT3 RS (996)", "ja": "911 GT3 RS (996)" },
           "years": { "from": 2003 },
-          "stock": { "wheelDiameterIn": 18, "wheelTorqueNm": 130 },
+          "stock": {
+            "wheelDiameterIn": 18,
+            "wheelTorqueNm": 130,
+            "tyresFront": [
+              { "size": "235/40 R18", "zr": true, "model": "michelin/pilot-sport-2", "homologation": "N4" },
+              { "size": "235/40 R18", "zr": true, "model": "pirelli/p-zero-rosso-asimmetrico", "homologation": "N4" },
+              { "size": "235/40 R18", "zr": true, "model": "pirelli/p-zero-rosso-asimmetrico", "homologation": "N5" },
+              { "size": "235/40 R18", "zr": true, "model": "pirelli/p-zero-corsa", "homologation": "N6" }
+            ],
+            "tyresRear": [
+              { "size": "295/30 R18", "zr": true, "model": "michelin/pilot-sport-2", "homologation": "N4" },
+              { "size": "295/30 R18", "zr": true, "model": "pirelli/p-zero-rosso-asimmetrico", "homologation": "N4" },
+              { "size": "295/30 R18", "zr": true, "model": "pirelli/p-zero-rosso-asimmetrico", "homologation": "N5" },
+              { "size": "295/30 R18", "zr": true, "model": "pirelli/p-zero-corsa", "homologation": "N6" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -34,7 +49,20 @@
           "name": "911 GT3 RS (997.1)",
           "names": { "en": "911 GT3 RS (997.1)", "es": "911 GT3 RS (997.1)", "ja": "911 GT3 RS (997.1)" },
           "years": { "from": 2006, "to": 2008 },
-          "stock": { "wheelDiameterIn": 19, "wheelFastening": "bolts" },
+          "stock": {
+            "wheelDiameterIn": 19,
+            "wheelFastening": "bolts",
+            "tyresFront": [
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "87Y", "model": "michelin/pilot-sport-cup", "homologation": "N1" },
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "91Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" },
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "91Y", "model": "pirelli/p-zero-corsa", "homologation": "N1" }
+            ],
+            "tyresRear": [
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "michelin/pilot-sport-cup", "homologation": "N1" },
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" },
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "pirelli/p-zero-corsa", "homologation": "N1" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -43,7 +71,19 @@
           "name": "911 GT3 RS (997.2)",
           "names": { "en": "911 GT3 RS (997.2)", "es": "911 GT3 RS (997.2)", "ja": "911 GT3 RS (997.2)" },
           "years": { "from": 2009, "to": 2011 },
-          "stock": { "wheelDiameterIn": 19, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "stock": {
+            "wheelDiameterIn": 19,
+            "wheelFastening": "centre-lock",
+            "wheelTorqueNm": 600,
+            "tyresFront": [
+              { "size": "245/35 R19", "zr": true, "above300": true, "service": "89Y", "model": "michelin/pilot-sport-cup", "homologation": "N1" },
+              { "size": "245/35 R19", "zr": true, "above300": true, "service": "93Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" }
+            ],
+            "tyresRear": [
+              { "size": "325/30 R19", "zr": true, "above300": true, "service": "101Y", "model": "michelin/pilot-sport-cup", "homologation": "N1" },
+              { "size": "325/30 R19", "zr": true, "above300": true, "service": "105Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -52,7 +92,20 @@
           "name": "911 GT3 RS (991.1)",
           "names": { "en": "911 GT3 RS (991.1)", "es": "911 GT3 RS (991.1)", "ja": "911 GT3 RS (991.1)" },
           "years": { "from": 2015, "to": 2016 },
-          "stock": { "wheelDiameterFrontIn": 20, "wheelDiameterRearIn": 21, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "stock": {
+            "wheelDiameterFrontIn": 20,
+            "wheelDiameterRearIn": 21,
+            "wheelFastening": "centre-lock",
+            "wheelTorqueNm": 600,
+            "tyresFront": [
+              { "size": "265/35 R20", "zr": true, "above300": true, "service": "99Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N1" },
+              { "size": "265/35 R20", "zr": true, "above300": true, "service": "99Y", "model": "dunlop/sport-maxx-race", "homologation": "N0" }
+            ],
+            "tyresRear": [
+              { "size": "325/30 R21", "zr": true, "above300": true, "service": "108Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N1" },
+              { "size": "325/30 R21", "zr": true, "above300": true, "service": "108Y", "model": "dunlop/sport-maxx-race", "homologation": "N0" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -61,7 +114,24 @@
           "name": "911 GT3 RS (991.2)",
           "names": { "en": "911 GT3 RS (991.2)", "es": "911 GT3 RS (991.2)", "ja": "911 GT3 RS (991.2)" },
           "years": { "from": 2018 },
-          "stock": { "wheelDiameterFrontIn": 20, "wheelDiameterRearIn": 21, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "stock": {
+            "wheelDiameterFrontIn": 20,
+            "wheelDiameterRearIn": 21,
+            "wheelFastening": "centre-lock",
+            "wheelTorqueNm": 600,
+            "tyresFront": [
+              { "size": "265/35 R20", "zr": true, "above300": true, "service": "99Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N2" },
+              { "size": "265/35 R20", "zr": true, "above300": true, "service": "99Y", "model": "michelin/pilot-sport-cup-2-r", "homologation": "N0" },
+              { "size": "265/35 R20", "zr": true, "above300": true, "service": "99Y", "model": "dunlop/sport-maxx-race-2", "homologation": "N1" },
+              { "size": "265/35 R20", "zr": true, "above300": true, "service": "99Y", "model": "goodyear/eagle-f1-supersport-rs", "homologation": "N0" }
+            ],
+            "tyresRear": [
+              { "size": "325/30 R21", "zr": true, "above300": true, "service": "108Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N2" },
+              { "size": "325/30 R21", "zr": true, "above300": true, "service": "108Y", "model": "michelin/pilot-sport-cup-2-r", "homologation": "N0" },
+              { "size": "325/30 R21", "zr": true, "above300": true, "service": "108Y", "model": "dunlop/sport-maxx-race-2", "homologation": "N1" },
+              { "size": "325/30 R21", "zr": true, "above300": true, "service": "108Y", "model": "goodyear/eagle-f1-supersport-rs", "homologation": "N0" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -70,7 +140,17 @@
           "name": "911 GT3 RS (992.1)",
           "names": { "en": "911 GT3 RS (992.1)", "es": "911 GT3 RS (992.1)", "ja": "911 GT3 RS (992.1)" },
           "years": { "from": 2022 },
-          "stock": { "wheelDiameterFrontIn": 20, "wheelDiameterRearIn": 21, "wheelFastening": "centre-lock" },
+          "stock": {
+            "wheelDiameterFrontIn": 20,
+            "wheelDiameterRearIn": 21,
+            "wheelFastening": "centre-lock",
+            "tyresFront": [
+              { "size": "275/35 R20" }
+            ],
+            "tyresRear": [
+              { "size": "335/30 R21" }
+            ]
+          },
           "template": "generic-track"
         }
       ]
@@ -86,7 +166,33 @@
           "name": "911 GT3 (996)",
           "names": { "en": "911 GT3 (996)", "es": "911 GT3 (996)", "ja": "911 GT3 (996)" },
           "years": { "from": 1999, "to": 2005 },
-          "stock": { "wheelDiameterIn": 18, "wheelTorqueNm": 130 },
+          "stock": {
+            "wheelDiameterIn": 18,
+            "wheelTorqueNm": 130,
+            "tyresFront": [
+              { "size": "225/40 R18", "zr": true, "model": "bridgestone/potenza-s02-a", "homologation": "N3" },
+              { "size": "225/40 R18", "zr": true, "model": "continental/contisportcontact-2", "homologation": "N2" },
+              { "size": "225/40 R18", "zr": true, "model": "michelin/pilot-sport", "homologation": "N1" },
+              { "size": "225/40 R18", "zr": true, "model": "pirelli/p-zero-asimmetrico", "homologation": "N4" },
+              { "size": "235/40 R18", "zr": true, "model": "michelin/pilot-sport-2", "homologation": "N4" },
+              { "size": "235/40 R18", "zr": true, "model": "pirelli/p-zero-rosso-asimmetrico", "homologation": "N4" },
+              { "size": "235/40 R18", "zr": true, "model": "pirelli/p-zero-rosso-asimmetrico", "homologation": "N5" },
+              { "size": "235/40 R18", "zr": true, "model": "pirelli/p-zero-corsa", "homologation": "N6" }
+            ],
+            "tyresRear": [
+              { "size": "285/30 R18", "zr": true, "model": "bridgestone/potenza-s02-a", "homologation": "N3" },
+              { "size": "285/30 R18", "zr": true, "model": "continental/contisportcontact-2", "homologation": "N2" },
+              { "size": "285/30 R18", "zr": true, "model": "michelin/pilot-sport", "homologation": "N1" },
+              { "size": "285/30 R18", "zr": true, "model": "pirelli/p-zero-asimmetrico", "homologation": "N4" },
+              { "size": "295/30 R18", "zr": true, "model": "bridgestone/potenza-s02-a", "homologation": "N3" },
+              { "size": "295/30 R18", "zr": true, "model": "continental/contisportcontact-2", "homologation": "N2" },
+              { "size": "295/30 R18", "zr": true, "model": "michelin/pilot-sport", "homologation": "N1" },
+              { "size": "295/30 R18", "zr": true, "model": "michelin/pilot-sport-2", "homologation": "N4" },
+              { "size": "295/30 R18", "zr": true, "model": "pirelli/p-zero-rosso-asimmetrico", "homologation": "N4" },
+              { "size": "295/30 R18", "zr": true, "model": "pirelli/p-zero-rosso-asimmetrico", "homologation": "N5" },
+              { "size": "295/30 R18", "zr": true, "model": "pirelli/p-zero-corsa", "homologation": "N6" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -95,7 +201,20 @@
           "name": "911 GT3 (997.1)",
           "names": { "en": "911 GT3 (997.1)", "es": "911 GT3 (997.1)", "ja": "911 GT3 (997.1)" },
           "years": { "from": 2006, "to": 2008 },
-          "stock": { "wheelDiameterIn": 19, "wheelFastening": "bolts" },
+          "stock": {
+            "wheelDiameterIn": 19,
+            "wheelFastening": "bolts",
+            "tyresFront": [
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "87Y", "model": "michelin/pilot-sport-cup", "homologation": "N1" },
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "91Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" },
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "91Y", "model": "pirelli/p-zero-corsa", "homologation": "N1" }
+            ],
+            "tyresRear": [
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "michelin/pilot-sport-cup", "homologation": "N1" },
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" },
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "pirelli/p-zero-corsa", "homologation": "N1" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -104,7 +223,23 @@
           "name": "911 GT3 (997.2)",
           "names": { "en": "911 GT3 (997.2)", "es": "911 GT3 (997.2)", "ja": "911 GT3 (997.2)" },
           "years": { "from": 2009, "to": 2011 },
-          "stock": { "wheelDiameterIn": 19, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "stock": {
+            "wheelDiameterIn": 19,
+            "wheelFastening": "centre-lock",
+            "wheelTorqueNm": 600,
+            "tyresFront": [
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "87Y", "model": "michelin/pilot-sport-cup", "homologation": "N1" },
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "91Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" },
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "91Y", "model": "pirelli/p-zero-corsa", "homologation": "N1" },
+              { "size": "235/35 R19", "zr": true, "above300": true, "service": "91Y", "model": "pirelli/p-zero-corsa", "homologation": "N0" }
+            ],
+            "tyresRear": [
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "michelin/pilot-sport-cup", "homologation": "N1" },
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" },
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "pirelli/p-zero-corsa", "homologation": "N1" },
+              { "size": "305/30 R19", "zr": true, "above300": true, "service": "102Y", "model": "pirelli/p-zero-corsa", "homologation": "N0" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -113,7 +248,19 @@
           "name": "911 GT3 (991.1)",
           "names": { "en": "911 GT3 (991.1)", "es": "911 GT3 (991.1)", "ja": "911 GT3 (991.1)" },
           "years": { "from": 2013 },
-          "stock": { "wheelDiameterIn": 20, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "stock": {
+            "wheelDiameterIn": 20,
+            "wheelFastening": "centre-lock",
+            "wheelTorqueNm": 600,
+            "tyresFront": [
+              { "size": "245/35 R20", "zr": true, "above300": true, "service": "91Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" },
+              { "size": "245/35 R20", "zr": true, "above300": true, "service": "91Y", "model": "dunlop/sport-maxx-race", "homologation": "N0" }
+            ],
+            "tyresRear": [
+              { "size": "305/30 R20", "zr": true, "above300": true, "service": "103Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N0" },
+              { "size": "305/30 R20", "zr": true, "above300": true, "service": "103Y", "model": "dunlop/sport-maxx-race", "homologation": "N0" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -122,7 +269,21 @@
           "name": "911 GT3 (991.2)",
           "names": { "en": "911 GT3 (991.2)", "es": "911 GT3 (991.2)", "ja": "911 GT3 (991.2)" },
           "years": { "from": 2017, "to": 2019 },
-          "stock": { "wheelDiameterIn": 20, "wheelFastening": "centre-lock", "wheelTorqueNm": 600 },
+          "stock": {
+            "wheelDiameterIn": 20,
+            "wheelFastening": "centre-lock",
+            "wheelTorqueNm": 600,
+            "tyresFront": [
+              { "size": "245/35 R20", "zr": true, "above300": true, "service": "95Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N1" },
+              { "size": "245/35 R20", "zr": true, "above300": true, "service": "95Y", "model": "michelin/pilot-sport-4-s", "homologation": "N0" },
+              { "size": "245/35 R20", "zr": true, "above300": true, "service": "95Y", "model": "dunlop/sport-maxx-race-2", "homologation": "N1" }
+            ],
+            "tyresRear": [
+              { "size": "305/30 R20", "zr": true, "above300": true, "service": "103Y", "model": "michelin/pilot-sport-cup-2", "homologation": "N1" },
+              { "size": "305/30 R20", "zr": true, "above300": true, "service": "103Y", "model": "michelin/pilot-sport-4-s", "homologation": "N0" },
+              { "size": "305/30 R20", "zr": true, "above300": true, "service": "103Y", "model": "dunlop/sport-maxx-race-2", "homologation": "N1" }
+            ]
+          },
           "template": "generic-track"
         },
         {
@@ -190,7 +351,7 @@
       "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
       "contributor": "Open Run Format maintainers",
       "date": "2026-12-06",
-      "notes": "World premiere of the 992 GT3 RS, available to order from August 2022: start of gt3-rs@992-1, which is still built. Forged light-alloy centre-lock wheels as standard, with 275/35 R 20 tyres at the front and 335/30 R21 at the rear. No tightening torque is given for the 992 generation in the sources found, so none is recorded for gt3@992-1, gt3@992-2 and gt3-rs@992-1."
+      "notes": "World premiere of the 992 GT3 RS, available to order from August 2022: start of gt3-rs@992-1, which is still built. Forged light-alloy centre-lock wheels as standard, with 275/35 R 20 tyres at the front and 335/30 R21 at the rear. No tightening torque is given for the 992 generation in the sources found, so none is recorded for gt3@992-1, gt3@992-2 and gt3-rs@992-1. Tyre sizes 275/35 R20 front and 335/30 R21 rear, without tyre make: stock tyres of gt3-rs@992-1. No official tyre approval list was found for the 992 GT3 or GT3 RS, so no tyre model is named and gt3@992-1 and gt3@992-2 have no stock tyres."
     },
     {
       "id": "porsche-wheels-996-gt3-2000",
@@ -199,7 +360,7 @@
       "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10198975-0001.pdf",
       "contributor": "Open Run Format maintainers",
       "date": "2026-12-06",
-      "notes": "Every approved wheel of the first 996 GT3 is an 18-inch wheel: stock wheel diameter 18 inches for gt3@996. Wheel mounting tightening torque 130 Nm. The bulletin does not say whether the wheels are held by bolts or by nuts, so the fastening is left out."
+      "notes": "Every approved wheel of the first 996 GT3 is an 18-inch wheel: stock wheel diameter 18 inches for gt3@996. Wheel mounting tightening torque 130 Nm. The bulletin does not say whether the wheels are held by bolts or by nuts, so the fastening is left out. Approved summer tyres: 225/40 ZR 18 front with 285/30 ZR 18 rear (Bridgestone Potenza S02A N3, Continental ContiSportContact2 N2, Michelin Pilot Sport N1, Pirelli P-Zero Asimmetrico N4) or with 295/30 ZR 18 rear (the same tyres except the Pirelli): stock tyres front and rear of gt3@996. No load index or speed symbol is given."
     },
     {
       "id": "porsche-wheels-996-gt3-2004",
@@ -208,7 +369,7 @@
       "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10198976-0001.pdf",
       "contributor": "Open Run Format maintainers",
       "date": "2026-12-06",
-      "notes": "18-inch GT3 wheel (8.5 J x 18 front, 11 J x 18 rear) and only 18-inch approved wheels for the 996 GT3 and GT3 RS of model years 2004 and 2005: stock wheel diameter 18 inches for gt3@996 and gt3-rs@996. The bulletin covers the GT3 and the GT3 RS together, so it does not date the end of the GT3 RS; gt3-rs@996 is left open. Wheel mounting tightening torque 130 Nm for gt3@996 and gt3-rs@996; the bulletin does not say whether bolts or nuts hold the wheels, so the fastening is left out."
+      "notes": "18-inch GT3 wheel (8.5 J x 18 front, 11 J x 18 rear) and only 18-inch approved wheels for the 996 GT3 and GT3 RS of model years 2004 and 2005: stock wheel diameter 18 inches for gt3@996 and gt3-rs@996. The bulletin covers the GT3 and the GT3 RS together, so it does not date the end of the GT3 RS; gt3-rs@996 is left open. Wheel mounting tightening torque 130 Nm for gt3@996 and gt3-rs@996; the bulletin does not say whether bolts or nuts hold the wheels, so the fastening is left out. Approved summer tyres for the GT3 and GT3 RS: 235/40 ZR 18 front and 295/30 ZR 18 rear, Michelin Pilot Sport 2 N4, Pirelli P-Zero Rosso Asimmetrico N4 (N5 also allowed) and Pirelli P-Zero Corsa N6: stock tyres of gt3-rs@996, added to those of the earlier bulletin for gt3@996. No load index or speed symbol is given."
     },
     {
       "id": "porsche-wheels-997-gt3-2007",
@@ -217,7 +378,7 @@
       "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10203035-0001.pdf",
       "contributor": "Open Run Format maintainers",
       "date": "2026-12-06",
-      "notes": "19-inch GT3 wheels (8.5 J x 19 front, 12 J x 19 rear) fixed with wheel bolts on the GT3 and GT3 RS: stock wheel diameter 19 inches and fastening by bolts for gt3@997-1 and gt3-rs@997-1. The tightening torque depends on the bolt finish (130 Nm for silver wheel bolts, 160 Nm for black ones), so no single torque is recorded. Last model year 2008, followed by the 2009 model update (porsche-gt3-presskit-2024): end of both 997-1 generations in 2008. The bolt pattern is not given in this or another official source found, so it is left out."
+      "notes": "19-inch GT3 wheels (8.5 J x 19 front, 12 J x 19 rear) fixed with wheel bolts on the GT3 and GT3 RS: stock wheel diameter 19 inches and fastening by bolts for gt3@997-1 and gt3-rs@997-1. The tightening torque depends on the bolt finish (130 Nm for silver wheel bolts, 160 Nm for black ones), so no single torque is recorded. Last model year 2008, followed by the 2009 model update (porsche-gt3-presskit-2024): end of both 997-1 generations in 2008. The bolt pattern is not given in this or another official source found, so it is left out. Approved summer tyres: 235/35 ZR 19 87Y front with Michelin Pilot Sport Cup N1, and 235/35 ZR 19 91Y front with Michelin Pilot Sport Cup 2 N0 and Pirelli P-Zero Corsa N1, each with 305/30 ZR 19 102Y rear: stock tyres of gt3@997-1 and gt3-rs@997-1. The bulletin names the Michelin N0 tyre 'Pilot Sport Cup 2 R'; the EU tyre label entries it links (409460 and 411015) are Pilot Sport Cup 2 N0, which is recorded."
     },
     {
       "id": "porsche-wheels-997-gt3-2010",
@@ -226,7 +387,7 @@
       "url": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11005769-0001.pdf",
       "contributor": "Open Run Format maintainers",
       "date": "2026-12-06",
-      "notes": "19-inch GT3 wheels with central lock on the GT3 (8.5 J x 19 front, 12 J x 19 rear) and the GT3 RS (9 J x 19 front, 12 J x 19 rear): stock wheel diameter 19 inches for gt3@997-2 and gt3-rs@997-2. Last model year 2011: end of both 997-2 generations. Wheel mounting tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@997-2 and gt3-rs@997-2. Centre-lock wheels have no bolt pattern, so none is recorded from 997-2 on."
+      "notes": "19-inch GT3 wheels with central lock on the GT3 (8.5 J x 19 front, 12 J x 19 rear) and the GT3 RS (9 J x 19 front, 12 J x 19 rear): stock wheel diameter 19 inches for gt3@997-2 and gt3-rs@997-2. Last model year 2011: end of both 997-2 generations. Wheel mounting tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@997-2 and gt3-rs@997-2. Centre-lock wheels have no bolt pattern, so none is recorded from 997-2 on. Approved summer tyres: GT3 with 235/35 ZR 19 front and 305/30 ZR 19 102Y rear, Michelin Pilot Sport Cup N1 (front 87Y), Michelin Pilot Sport Cup 2 N0 and Pirelli P-Zero Corsa N1 or N0 (front 91Y): stock tyres of gt3@997-2. GT3 RS with Michelin Pilot Sport Cup N1 in 245/35 ZR 19 89Y and 325/30 ZR 19 101Y or Michelin Pilot Sport Cup 2 N0 in 245/35 ZR 19 93Y and 325/30 ZR 19 105Y: stock tyres of gt3-rs@997-2."
     },
     {
       "id": "porsche-wheels-991-gt3-2014",
@@ -235,7 +396,7 @@
       "url": "https://static.nhtsa.gov/odi/tsbs/2015/SB-10074881-3639.pdf",
       "contributor": "Open Run Format maintainers",
       "date": "2026-12-06",
-      "notes": "20-inch GT3 wheel with central lock (9 J x 20 front, 12 J x 20 rear): stock wheel diameter 20 inches for gt3@991-1. The 991 GT3 RS has 265/35 ZR 20 tyres on 9.5 J x 20 wheels at the front and 325/30 ZR 21 tyres on 21-inch GT3 RS wheels with central lock (12.5 J x 21) at the rear: wheel diameters 20 front and 21 rear for gt3-rs@991-1. Tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@991-1 and gt3-rs@991-1. Model years are not production years, and no calendar end of the 991.1 GT3 was found, so gt3@991-1 is left open."
+      "notes": "20-inch GT3 wheel with central lock (9 J x 20 front, 12 J x 20 rear): stock wheel diameter 20 inches for gt3@991-1. The 991 GT3 RS has 265/35 ZR 20 tyres on 9.5 J x 20 wheels at the front and 325/30 ZR 21 tyres on 21-inch GT3 RS wheels with central lock (12.5 J x 21) at the rear: wheel diameters 20 front and 21 rear for gt3-rs@991-1. Tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@991-1 and gt3-rs@991-1. Model years are not production years, and no calendar end of the 991.1 GT3 was found, so gt3@991-1 is left open. Approved tyres: GT3 with 245/35 ZR 20 91Y front and 305/30 ZR 20 103Y rear, Michelin Pilot Sport Cup 2 N0 and Dunlop Sport Maxx Race N0: stock tyres of gt3@991-1. GT3 RS with 265/35 ZR 20 99Y front and 325/30 ZR 21 108Y rear, Michelin Pilot Sport Cup 2 N1 and Dunlop Sport Maxx Race N0: stock tyres of gt3-rs@991-1."
     },
     {
       "id": "porsche-wheels-991-2-gt3-2018",
@@ -244,7 +405,7 @@
       "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10173007-0001.pdf",
       "contributor": "Open Run Format maintainers",
       "date": "2026-12-06",
-      "notes": "20-inch GT3 wheel with central lock (9.0 J x 20 front, 12.0 J x 20 rear): stock wheel diameter 20 inches for gt3@991-2. 20-inch and 21-inch GT3 RS wheels with central lock (9.5 J x 20 front, 12.5 J x 21 rear): wheel diameters 20 front and 21 rear for gt3-rs@991-2. Wheel mounting using central wheel lock, tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@991-2 and gt3-rs@991-2."
+      "notes": "20-inch GT3 wheel with central lock (9.0 J x 20 front, 12.0 J x 20 rear): stock wheel diameter 20 inches for gt3@991-2. 20-inch and 21-inch GT3 RS wheels with central lock (9.5 J x 20 front, 12.5 J x 21 rear): wheel diameters 20 front and 21 rear for gt3-rs@991-2. Wheel mounting using central wheel lock, tightening torque 600 Nm: centre-lock fastening and torque 600 Nm for gt3@991-2 and gt3-rs@991-2. Approved summer tyres: GT3 RS with 265/35 ZR 20 99Y front and 325/30 ZR 21 108Y rear, Michelin Pilot Sport Cup 2 N2, Michelin Pilot Sport Cup 2 R N0, Dunlop Sport Maxx Race 2 N1 and Goodyear Eagle F1 SuperSport RS N0: stock tyres of gt3-rs@991-2. GT3 with 245/35 ZR 20 95Y front and 305/30 ZR 20 103Y rear, Michelin Pilot Sport Cup 2 N1, Michelin Pilot Sport 4S N0 and Dunlop Sport Maxx Race 2 N1: stock tyres of gt3@991-2."
     },
     {
       "id": "evo-996-gt3",

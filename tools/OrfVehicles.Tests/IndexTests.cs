@@ -33,6 +33,7 @@ public class IndexTests
             var stock = j["variants"]![0]!["generations"]![0]!["stock"]!.AsObject();
             stock.Remove("boltPattern");
             stock.Remove("wheelDiameterIn");
+            stock.Remove("tyres");
             stock["wheelDiameterFrontIn"] = 20;
             stock["wheelDiameterRearIn"] = 21;
             stock["wheelFastening"] = "centre-lock";
@@ -48,6 +49,18 @@ public class IndexTests
         var schema = IndexSchema.Value;
         using var doc = JsonDocument.Parse(text);
         Assert.True(schema.Evaluate(doc.RootElement).IsValid);
+    }
+
+    [Fact]
+    public void Indice_lleva_los_neumaticos_de_serie()
+    {
+        var gen = JsonNode.Parse(IndexBuilder.Build(TestRegistry.Create(), GeneratedAt))!["models"]![0]!["variants"]![0]!["generations"]![0]!;
+        var tyres = gen["stock"]!["tyres"]!.AsArray();
+        Assert.Equal(2, tyres.Count);
+        Assert.Equal("example-make/example-tyre", tyres[0]!["model"]!.GetValue<string>());
+        Assert.Equal("N0", tyres[0]!["homologation"]!.GetValue<string>());
+        Assert.Equal("94W", tyres[0]!["service"]!.GetValue<string>());
+        Assert.Null(tyres[1]!["model"]);
     }
 
     [Fact]

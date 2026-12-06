@@ -2,7 +2,7 @@
 
 An open registry of production vehicle models and of setup templates and modifications for
 [Open Run Format](https://github.com/openrunformat/spec). Each model generation has a stable, human-readable id and a
-permanent `uid`, a few checkable stock facts (wheel fitment and fastening, drive modes) and, when there is one, the template of
+permanent `uid`, a few checkable stock facts (wheel fitment and fastening, approved tyres, drive modes) and, when there is one, the template of
 setup parameters that suits it. Applications use the registry to propose the parameters of a car's setup sheet and to
 link a setup to the model it was made for, whatever application wrote it.
 
@@ -31,6 +31,7 @@ version 7) never change. Templates and modifications carry a `version` that grow
 | `modifications/<id>.runsetup` | Modifications (`kind: "modification"`): generic packages that add, change or remove parameters |
 | `schema/` | JSON schemas of a model file and of the index; `systems.json` lists accepted external id systems |
 | `dist/index.json` | Generated index of the whole registry (never edited by hand) |
+| `vendor/tyres-index.json` | Pinned copy of the index of the [tyre registry](https://github.com/openrunformat/tyres), used to check the tyre models of stock fitments |
 | `tools/` | `orf-vehicles`, the validator and index generator (.NET) |
 | `packages/` | The Open Run Format library package the tools build against |
 | `.github/` | Continuous integration: validation of every pull request and regeneration of the index |
@@ -57,7 +58,8 @@ dotnet test --solution tools/OrfVehicles.sln                               # run
 ```
 
 Besides the schema, `validate` checks that ids and uids are unique, that every `appliesTo` names a generation of the
-registry, that every generation's `template` exists, that each file sits in the folder of its kind and that every
+registry, that every generation's `template` exists, that stock tyre sizes are well formed and fit the stock wheels and that
+the tyre models they name are in the pinned copy of the tyre registry and list those sizes, that each file sits in the folder of its kind and that every
 template can be composed with every generic modification (and with the modifications for its generations).
 
 Each problem is reported as `<file>:<JSON pointer>: <code>: <message>`. The codes are:
@@ -79,6 +81,11 @@ Each problem is reported as `<file>:<JSON pointer>: <code>: <message>`. The code
 | `years` | A generation ends before it starts |
 | `wheel-diameter` | `wheelDiameterIn` together with a per-axle diameter, only one of `wheelDiameterFrontIn` and `wheelDiameterRearIn`, or both equal |
 | `wheel-fastening` | `boltPattern` on centre-lock wheels |
+| `tyre-size` | A stock tyre size or service description does not follow the tyre registry's notation, or `zr` or `above300` is set where it does not apply |
+| `tyre-fitment` | `tyres` together with a per-axle list, only one of `tyresFront` and `tyresRear`, both equal, a fitment listed twice, or a size whose rim does not match the stock wheel diameter of its axle |
+| `unknown-tyre-model` | A stock fitment names a tyre model that is not in `vendor/tyres-index.json` |
+| `tyre-size-unlisted` | The named tyre model does not list the fitment's size or its service description |
+| `tyres-index` | `vendor/tyres-index.json` is missing or cannot be read while a fitment names a tyre model |
 | `provenance` | A source is repeated, cannot be checked, or has an incompatible licence or no attribution |
 | `system-unknown` | An external id names a system not listed in `schema/systems.json` |
 | `external-pattern` | An external id does not follow the pattern of its system |
@@ -98,7 +105,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licences
 
-- **Data** — `models/`, `templates/`, `modifications/`, `schema/`, `dist/` and `tests/fixtures/` — and this
+- **Data** — `models/`, `templates/`, `modifications/`, `schema/`, `dist/`, `vendor/` and `tests/fixtures/` — and this
   documentation are dedicated to the public domain under CC0-1.0 (see [`LICENSE`](LICENSE)). By contributing data you
   dedicate it under CC0-1.0 too.
 - **Code** — `tools/` and the continuous integration in `.github/` — is licensed under the Apache License 2.0 (see

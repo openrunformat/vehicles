@@ -92,6 +92,9 @@
             "wheelDiameterRearIn": { "type": "number" },
             "wheelFastening": { "enum": ["bolts", "nuts", "centre-lock"] },
             "wheelTorqueNm": { "type": "number" },
+            "tyres": { "$ref": "#/$defs/tyreFitments" },
+            "tyresFront": { "$ref": "#/$defs/tyreFitments" },
+            "tyresRear": { "$ref": "#/$defs/tyreFitments" },
             "driveModes": {
               "type": "array",
               "items": {
@@ -104,6 +107,22 @@
           }
         },
         "template": { "type": ["string", "null"] }
+      }
+    },
+    "tyreFitments": {
+      "description": "Tyres the vehicle maker approves for the stock wheels; 'model' is a model id of the Open Run Format tyre registry.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["size"],
+        "properties": {
+          "size": { "type": "string" },
+          "zr": { "type": "boolean" },
+          "service": { "type": "string" },
+          "model": { "type": "string" },
+          "homologation": { "type": "string" }
+        }
       }
     },
     "setup": {

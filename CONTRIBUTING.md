@@ -6,8 +6,8 @@ every file must be useful to many people, so the rules below are strict.
 ## What belongs here
 
 - **Production models** with facts from the factory that anyone can check in a public source: wheel bolt pattern, hub
-  bore, stock wheel diameters, how the wheels are fastened and their tightening torque, drive modes. Only what you can
-  cite; leave out anything you cannot.
+  bore, stock wheel diameters, how the wheels are fastened and their tightening torque, the tyres the maker approves
+  for the stock wheels, drive modes. Only what you can cite; leave out anything you cannot.
 - **Templates**: the list of setup parameters that suits a kind of car (generic: street, track) or a production model
   generation (with `appliesTo`).
 - **Generic modifications**: packages that add, change or remove parameters for a kind of change any car can have
@@ -15,7 +15,8 @@ every file must be useful to many people, so the rules below are strict.
 
 ## What does not belong here
 
-- Specific parts or brands (a particular coilover, wing or tyre model) and modifications named after them.
+- Specific parts or brands (a particular coilover or wing) and modifications named after them. The one exception is
+  the tyres the vehicle maker approves for the production car (`stock.tyres`, see below): they are factory facts.
 - Variants built by users, one-off cars and personal data of any kind.
 - Setups (`kind: "setup"`): the values someone used are shared as files, not through this registry.
 - Data copied from manufacturer applications, configurators or databases without a licence that allows it, and data
@@ -49,6 +50,8 @@ every file must be useful to many people, so the rules below are strict.
   | `wheelDiameterFrontIn`, `wheelDiameterRearIn` | inches, over 0 and up to 30 | Different diameters front and rear: both together, never with `wheelDiameterIn`, and not equal (finding `wheel-diameter`) |
   | `wheelFastening` | `bolts` (wheel bolts into the hub), `nuts` (nuts on studs) or `centre-lock` (one central nut) | |
   | `wheelTorqueNm` | newton metres, over 0 and up to 1000 | The factory tightening torque of the bolts, nuts or central nut |
+  | `tyres` | list of tyre fitments | The same tyres on both axles (see below) |
+  | `tyresFront`, `tyresRear` | lists of tyre fitments | Different tyres front and rear: both together, never with `tyres`, and not equal (finding `tyre-fitment`) |
 
   A car with staggered wheels keeps `wheelDiameterIn` out, so that an application that does not know the per-axle
   fields sees no diameter rather than a wrong one. For example, a generation with 20-inch front and 21-inch rear
@@ -68,6 +71,45 @@ every file must be useful to many people, so the rules below are strict.
   ```json
   "stock": { "boltPattern": "5x114.3", "wheelDiameterIn": 18, "wheelFastening": "nuts", "wheelTorqueNm": 108 }
   ```
+- **Stock tyres** list the tyres the vehicle maker approves for the car's stock wheels, as its tyre approval documents
+  (owner's manual, approval list or technical bulletin) or press material give them. Summer tyres only: winter tyres and
+  tyres for optional wheels of another diameter are left out. An approval list may include tyres approved after the car
+  was built; they are listed too. Each fitment is an object:
+
+  | Field | Form | Rules |
+  |---|---|---|
+  | `size` | The size in the notation of the [tyre registry](https://github.com/openrunformat/tyres/blob/main/CONTRIBUTING.md#sizes), without load index or speed symbol, ZR, parentheses or hyphens: metric (`265/35 R20`), racing (`27/65 R18`) or inch (`20.0x7.0 D13`) | Required. Its rim diameter must equal the stock wheel diameter of the axle (finding `tyre-size` for the form, `tyre-fitment` for the rim) |
+  | `zr` | `true` when the source prints the size as ZR | Optional; metric radial sizes with an aspect ratio only |
+  | `above300` | `true` when the source prints the service description in parentheses, such as `(99Y)` (rated above 300 km/h) | Optional; only with `zr` and a service description with speed symbol `Y` |
+  | `service` | Load index and speed symbol, for example `99Y` (a source's `(99Y)` is written `99Y`) | Optional: only when the source gives it |
+  | `model` | A model id of the tyre registry, for example `michelin/pilot-sport-cup-2` | Optional: only when the source names the tyre. It must be in `vendor/tyres-index.json` (finding `unknown-tyre-model`), and that model must list the size and, if both give one, the service description (finding `tyre-size-unlisted`) |
+  | `homologation` | The vehicle maker's mark on the tyre sidewall, for example `N0`, `MO`, `MO-S` or `*` (1 to 8 characters: letters, digits, `*`, `+`, and inner spaces or hyphens) | Optional |
+
+  Write the size in the tyre registry's unified notation (a source's `235/35 ZR19 (91Y)` becomes size `235/35 R19`,
+  `zr: true`, `above300: true`, service `91Y`). Sizes are compared with the tyre registry by their key, built from the values in
+  millimetres, so the same size in another notation matches (`27/65 R18` and `270/650 R18`); a diagonal `D` or
+  bias-belted `B` size is not the same as a radial one. Service descriptions are compared by their text. The tyre registry's size lists are not complete: when an
+  approval document names a size the tyre model does not list, add that size to the tyre registry (the approval
+  document is a valid source there) before using it here; the validator treats it as an error. Mixed approvals (for
+  example N0 tyres on one axle and N1 on the other) are left out: list only tyres approved on both axles. Use
+  `tyres` when both axles take the same tyres and `tyresFront` with `tyresRear` when they differ, with the same rules as
+  the wheel diameters; an entry appears once per list (finding `tyre-fitment`). A front and a rear fitment with the same
+  `model` and `homologation` go together. For example:
+
+  ```json
+  "stock": {
+    "wheelDiameterFrontIn": 20,
+    "wheelDiameterRearIn": 21,
+    "tyresFront": [{ "size": "265/35 R20", "zr": true, "above300": true, "service": "99Y", "model": "michelin/pilot-sport-cup-2-r", "homologation": "N0" }],
+    "tyresRear": [{ "size": "325/30 R21", "zr": true, "above300": true, "service": "108Y", "model": "michelin/pilot-sport-cup-2-r", "homologation": "N0" }]
+  }
+  ```
+
+  **The tyre models** come from a pinned copy of the tyre registry's index in `vendor/tyres-index.json`. To name a tyre
+  that is not there, add it to the [tyre registry](https://github.com/openrunformat/tyres) first; once it is merged,
+  replace `vendor/tyres-index.json` with the new `dist/index.json` of that registry, in its own pull request or in the
+  one that uses it, and name the tyre registry commit it comes from in the commit message. The copy is only read when a
+  fitment names a model, and the validator accepts only the index versions it knows (version 3 today).
 - `template` names the template in `templates/` that suits the generation, when there is one.
 
 ## Templates and modifications
@@ -98,7 +140,7 @@ Every model file lists where its facts come from in `provenance`:
 
 | `method` | What | Requirements |
 |---|---|---|
-| `official` | Published by the manufacturer (press kit, owner's manual, specification sheet) | `source` or `url` |
+| `official` | Published by the manufacturer (press kit, owner's manual, specification sheet, tyre approval list or technical bulletin) | `source` or `url` |
 | `published` | Another public source (a reference work, a public database such as Wikidata) | `source` or `url`; `attribution` for CC BY |
 | `measured` | Your own measurement of a production car | `contributor`, `date` |
 
@@ -114,7 +156,7 @@ only the item itself; do not copy lists from the database. To accept a new syste
 ## Review checklist (maintainers)
 
 - [ ] Every stock fact is in a public source listed in `provenance`; nothing that cannot be checked.
-- [ ] No part brands, user variants, setups or personal data.
+- [ ] No part brands (other than approved stock tyres), user variants, setups or personal data.
 - [ ] Ids follow the rules above; no uid was changed; the generation years make sense.
 - [ ] New `x-` parameters have clear names, are not already in the standard vocabulary and do not duplicate a shared
       `x-` key.

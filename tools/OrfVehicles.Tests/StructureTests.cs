@@ -92,6 +92,21 @@ public class StructureTests
         Assert.Empty(Validate((TestRegistry.Model, model)));
     }
 
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("[{ \"model\": \"example-make/example-tyre\" }]")]
+    [InlineData("[{ \"size\": \"225/45 R17\", \"model\": \"Example/Tyre\" }]")]
+    [InlineData("[{ \"size\": \"225/45 R17\", \"homologation\": \"N0 \" }]")]
+    [InlineData("[{ \"size\": \"225/45 R17\", \"service\": \"94W XL\" }]")]
+    [InlineData("[{ \"size\": \"225/45 R17 94W\" }]")]
+    [InlineData("[{ \"size\": \"225/45 R17\", \"brand\": \"x\" }]")]
+    [InlineData("{ \"size\": \"225/45 R17\" }")]
+    public void Neumaticos_de_serie_mal_formados_son_hallazgo_de_esquema(string value)
+    {
+        var model = TestRegistry.With(TestRegistry.Model, j => j["variants"]![0]!["generations"]![0]!["stock"]!["tyres"] = JsonNode.Parse(value));
+        Assert.Contains(Validate((TestRegistry.Model, model)), f => f.Code == "schema" && f.Path.StartsWith("/variants/0/generations/0/stock/tyres", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void Json_roto_es_hallazgo_json()
     {

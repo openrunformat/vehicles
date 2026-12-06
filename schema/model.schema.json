@@ -89,6 +89,9 @@
         "wheelDiameterRearIn": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
         "wheelFastening": { "enum": ["bolts", "nuts", "centre-lock"] },
         "wheelTorqueNm": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+        "tyres": { "$ref": "#/$defs/tyreFitments" },
+        "tyresFront": { "$ref": "#/$defs/tyreFitments" },
+        "tyresRear": { "$ref": "#/$defs/tyreFitments" },
         "driveModes": {
           "type": "array",
           "items": {
@@ -100,6 +103,26 @@
               "name": { "type": "object", "minProperties": 1, "$ref": "#/$defs/names" }
             }
           }
+        }
+      }
+    },
+    "tyreFitments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["size"],
+        "properties": {
+          "size": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]{2}(/[1-9][0-9])? [RDB][1-9][0-9](\\.5)?|([1-9][0-9]/[1-9][0-9]|[1-9][0-9]{2}/[1-9][0-9]{2}) [RD][1-9][0-9](\\.5)?|[1-9][0-9](\\.[0-9])?x[1-9][0-9]?(\\.[0-9]{1,2})? [RD][1-9][0-9](\\.5)?|[1-9][0-9]?\\.[0-9]{2} [RDB][1-9][0-9](\\.5)?)$"
+          },
+          "zr": { "const": true },
+          "above300": { "const": true },
+          "service": { "type": "string", "pattern": "^[1-9][0-9]{0,2}(A[1-8]|[B-HJ-NP-WY])$" },
+          "model": { "type": "string", "pattern": "^(?=[a-z0-9-]{2,32}/)[a-z0-9]+(-[a-z0-9]+)*/(?=[a-z0-9-]{2,48}$)[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 81 },
+          "homologation": { "type": "string", "pattern": "^[A-Za-z0-9*+]([A-Za-z0-9*+ -]{0,6}[A-Za-z0-9*+])?$" }
         }
       }
     },
