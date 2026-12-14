@@ -89,7 +89,10 @@ internal static partial class SemanticChecks
                 if (years["to"] is { } to && to.GetValue<double>() < years["from"]!.GetValue<double>())
                     Add($"{gp}/years/to", "years", "'to' must not be before 'from'.");
                 if (gen["stock"] is JsonObject stock)
+                {
                     CheckWheels(stock, $"{gp}/stock", Add);
+                    CheckTyres(stock, $"{gp}/stock", Add);
+                }
                 var modes = gen["stock"]?["driveModes"] as JsonArray ?? [];
                 var modeIds = new HashSet<string>(StringComparer.Ordinal);
                 for (int mi = 0; mi < modes.Count; mi++)
@@ -124,6 +127,171 @@ internal static partial class SemanticChecks
 
         if (Str(stock, "wheelFastening") == "centre-lock" && stock["boltPattern"] is not null)
             add($"{sp}/boltPattern", "wheel-fastening", "Centre-lock wheels have no bolt pattern; remove 'boltPattern'.");
+    }
+
+    /// <summary>The stock tyre fields: one list for both axles or one per axle.</summary>
+    internal static readonly string[] TyreFields = ["tyres", "tyresFront", "tyresRear"];
+
+    /// <summary>
+    /// Tyre facts the schema cannot tie together: one list for both axles or one per axle (never both, never one axle
+    /// alone, never two equal lists), normalised sizes, no repeated entries, and rims that fit the stock wheels.
+    /// </summary>
+    private static void CheckTyres(JsonObject stock, string sp, Action<string, string, string> add)
+    {
+        var both = stock["tyres"];
+        var front = stock["tyresFront"];
+        var rear = stock["tyresRear"];
+        if (both is not null && (front is not null || rear is not null))
+            add(front is not null ? $"{sp}/tyresFront" : $"{sp}/tyresRear", "tyre-fitment",
+                "Use either 'tyres' (same tyres on both axles) or 'tyresFront' and 'tyresRear', not both.");
+        else if (front is null != rear is null)
+            add(front is null ? $"{sp}/tyresRear" : $"{sp}/tyresFront", "tyre-fitment",
+                "'tyresFront' and 'tyresRear' go together; give both or neither.");
+        else if (front is not null && JsonNode.DeepEquals(front, rear))
+            add($"{sp}/tyresRear", "tyre-fitment", "Front and rear tyres are the same; use 'tyres' instead.");
+
+        double? Diameter(string field) => stock[field]?.GetValue<double>();
+        var diameters = new Dictionary<string, (string Field, double? Value)[]>
+        {
+            ["tyres"] = [("wheelDiameterIn", Diameter("wheelDiameterIn")), ("wheelDiameterFrontIn", Diameter("wheelDiameterFrontIn")), ("wheelDiameterRearIn", Diameter("wheelDiameterRearIn"))],
+            ["tyresFront"] = [("wheelDiameterIn", Diameter("wheelDiameterIn")), ("wheelDiameterFrontIn", Diameter("wheelDiameterFrontIn"))],
+            ["tyresRear"] = [("wheelDiameterIn", Diameter("wheelDiameterIn")), ("wheelDiameterRearIn", Diameter("wheelDiameterRearIn"))],
+        };
+
+        foreach (var field in TyreFields)
+        {
+            if (stock[field] is not JsonArray list)
+                continue;
+            var seen = new List<JsonNode>();
+            for (int i = 0; i < list.Count; i++)
+            {
+                var entry = list[i]!;
+                var ep = $"{sp}/{field}/{i}";
+                if (seen.Any(e => JsonNode.DeepEquals(e, entry)))
+                    add(ep, "tyre-fitment", "This tyre is listed more than once.");
+                seen.Add(entry);
+                var text = entry["size"]!.GetValue<string>();
+                if (TyreSize.TryParse(text, out var problem) is not { } size)
+                {
+                    add($"{ep}/size", "tyre-size", problem!);
+                    continue;
+                }
+                if (entry["service"]?.GetValue<string>() is { } st && TyreService.TryParse(st, size, out var serviceProblem) is null)
+                    add($"{ep}/service", "tyre-size", serviceProblem!);
+                if (entry["zr"] is not null && !(size.Form == TyreSizeForm.Metric && size.Construction == "R" && size.Aspect is not null))
+                    add($"{ep}/zr", "tyre-size", $"'zr' applies only to metric radial sizes with an aspect ratio, not to '{text}'.");
+                if (entry["above300"] is not null && (entry["zr"] is null || entry["service"]?.GetValue<string>() is not { } s300
+                        || TyreService.TryParse(s300, size, out _)?.SpeedSymbol != "Y"))
+                    add($"{ep}/above300", "tyre-size", "'above300' needs 'zr' and a service description with speed symbol Y.");
+                foreach (var (wheelField, diameter) in diameters[field])
+                    if (diameter is { } d && (double)size.RimIn != d)
+                    {
+                        add($"{ep}/size", "tyre-fitment", $"'{text}' is for {size.RimIn}-inch rims, but '{wheelField}' is {d}.");
+                        break;
+                    }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Checks that every tyre model named by a stock fitment is in the tyre registry, as listed by the pinned copy of
+    /// its index in <c>vendor/tyres-index.json</c>, and that the model lists the fitment's size (the same key: the
+    /// same size, even in another notation) and,
+    /// when both give one, its service description. The copy is read only when some fitment
+    /// names a model.
+    /// </summary>
+    public static void CheckTyreModels(string root, IReadOnlyList<ModelFile> models, List<Finding> findings)
+    {
+        var refs = new List<(string File, string Path, JsonObject Entry, string Model)>();
+        foreach (var file in models)
+        {
+            var variants = Arr(file.Json, "variants");
+            for (int vi = 0; vi < variants.Count; vi++)
+            {
+                var gens = Arr(variants[vi]!.AsObject(), "generations");
+                for (int gi = 0; gi < gens.Count; gi++)
+                {
+                    if (gens[gi]!["stock"] is not JsonObject stock)
+                        continue;
+                    foreach (var field in TyreFields)
+                    {
+                        var list = Arr(stock, field);
+                        for (int i = 0; i < list.Count; i++)
+                            if (Str(list[i]!.AsObject(), "model") is { } model)
+                                refs.Add((file.RelativePath, $"/variants/{vi}/generations/{gi}/stock/{field}/{i}", list[i]!.AsObject(), model));
+                    }
+                }
+            }
+        }
+        if (refs.Count == 0)
+            return;
+        if (LoadTyreModels(root, findings) is not { } known)
+            return;
+        foreach (var (file, path, entry, model) in refs)
+        {
+            if (!known.TryGetValue(model, out var sizes))
+            {
+                findings.Add(new Finding(file, $"{path}/model", "unknown-tyre-model",
+                    $"'{model}' is not in the tyre registry ({TyresIndexPath}); add it there first, then update the copy."));
+                continue;
+            }
+            var text = Str(entry, "size")!;
+            if (TyreSize.TryParse(text, out _) is not { } size)
+                continue;   // reported as tyre-size
+            if (!sizes.TryGetValue(size.Key, out var services))
+            {
+                findings.Add(new Finding(file, $"{path}/size", "tyre-size-unlisted",
+                    $"'{model}' does not list size '{text}' in the tyre registry; add the size there first, then update the copy."));
+                continue;
+            }
+            if (Str(entry, "service") is { } st && services.Count > 0
+                && TyreService.TryParse(st, size, out _) is { } service && !services.Contains(service.Key))
+                findings.Add(new Finding(file, $"{path}/service", "tyre-size-unlisted",
+                    $"'{model}' does not list service description '{st}' for '{text}' in the tyre registry."));
+        }
+    }
+
+    public const string TyresIndexPath = "vendor/tyres-index.json";
+
+    /// <summary>Index versions of the tyre registry that this tool reads.</summary>
+    private static readonly int[] TyresIndexVersions = [3];
+
+    /// <summary>Model id → size key → service descriptions.</summary>
+    private static Dictionary<string, Dictionary<string, HashSet<string>>>? LoadTyreModels(string root, List<Finding> findings)
+    {
+        var path = Path.Combine(root, TyresIndexPath);
+        if (!File.Exists(path))
+        {
+            findings.Add(new Finding(TyresIndexPath, "", "tyres-index", "Stock fitments name tyre models, but the copy of the tyre registry index is missing."));
+            return null;
+        }
+        try
+        {
+            var json = JsonNode.Parse(File.ReadAllText(path), documentOptions: new System.Text.Json.JsonDocumentOptions { AllowDuplicateProperties = false })!;
+            var version = json["version"]?.GetValue<int>();
+            if (version is null || !TyresIndexVersions.Contains(version.Value))
+                throw new FormatException($"index version {version?.ToString() ?? "(none)"} is not supported; supported: {string.Join(", ", TyresIndexVersions)}.");
+            var result = new Dictionary<string, Dictionary<string, HashSet<string>>>(StringComparer.Ordinal);
+            foreach (var m in json["models"]!.AsArray())
+            {
+                var sizes = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+                foreach (var e in m!["sizes"]!.AsArray())
+                {
+                    var services = e!["service"]!.AsArray()
+                        .Select(x => x!.GetValue<string>())
+                        .ToHashSet(StringComparer.Ordinal);
+                    sizes[e["key"]!.GetValue<string>()] = services;
+                }
+                result[m["id"]!.GetValue<string>()] = sizes;
+            }
+            return result;
+        }
+        catch (Exception ex) when (ex is System.Text.Json.JsonException or FormatException or ArgumentException
+                                       or InvalidOperationException or NullReferenceException)
+        {
+            findings.Add(new Finding(TyresIndexPath, "", "tyres-index", $"Cannot read the copy of the tyre registry index: {ex.Message}"));
+            return null;
+        }
     }
 
     private static void CheckUid(JsonObject owner, string path, Action<string, string, string> add)

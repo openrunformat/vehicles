@@ -1,0 +1,178 @@
+{
+  "version": 3,
+  "generatedAt": "2026-12-07T10:00:00Z",
+  "source": "https://github.com/openrunformat/tyres",
+  "licence": "CC0-1.0",
+  "models": [
+    {
+      "id": "example-make/example-tyre",
+      "uid": "01a19c89-ee4a-7000-8000-000000000001",
+      "make": {
+        "id": "example-make",
+        "name": "Example Make",
+        "names": {
+          "en": "Example Make",
+          "es": "Marca de ejemplo"
+        },
+        "external": [
+          {
+            "system": "wikidata",
+            "id": "Q999999998",
+            "scope": "make"
+          }
+        ]
+      },
+      "name": "Example Tyre",
+      "names": {
+        "es": "Neumático de ejemplo"
+      },
+      "external": [
+        {
+          "system": "wikidata",
+          "id": "Q999999999",
+          "scope": "model"
+        }
+      ],
+      "category": "track-day",
+      "years": {
+        "from": 2018,
+        "to": 2022
+      },
+      "sizes": [
+        {
+          "size": "245/40 R18",
+          "key": "s245/653 R18",
+          "form": "metric",
+          "construction": "radial",
+          "sectionWidthMm": 245,
+          "treadWidthMm": null,
+          "nominalWidthMm": null,
+          "diameterMm": 653,
+          "aspect": 40,
+          "rimIn": 18,
+          "rimMm": 457.2,
+          "zr": false,
+          "above300": false,
+          "measured": null,
+          "service": []
+        },
+        {
+          "size": "225/45 R17",
+          "key": "s225/634 R17",
+          "form": "metric",
+          "construction": "radial",
+          "sectionWidthMm": 225,
+          "treadWidthMm": null,
+          "nominalWidthMm": null,
+          "diameterMm": 634,
+          "aspect": 45,
+          "rimIn": 17,
+          "rimMm": 431.8,
+          "zr": false,
+          "above300": false,
+          "measured": null,
+          "service": [
+            "94W"
+          ]
+        },
+        {
+          "size": "265/35 R20",
+          "key": "s265/694 R20",
+          "form": "metric",
+          "construction": "radial",
+          "sectionWidthMm": 265,
+          "treadWidthMm": null,
+          "nominalWidthMm": null,
+          "diameterMm": 694,
+          "aspect": 35,
+          "rimIn": 20,
+          "rimMm": 508,
+          "zr": true,
+          "above300": true,
+          "measured": null,
+          "service": [
+            "99Y",
+            "95Y"
+          ]
+        },
+        {
+          "size": "255/40 R17",
+          "key": "s255/636 R17",
+          "form": "metric",
+          "construction": "radial",
+          "sectionWidthMm": 255,
+          "treadWidthMm": null,
+          "nominalWidthMm": null,
+          "diameterMm": 636,
+          "aspect": 40,
+          "rimIn": 17,
+          "rimMm": 431.8,
+          "zr": true,
+          "above300": false,
+          "measured": null,
+          "service": [
+            "94Y"
+          ]
+        },
+        {
+          "size": "27/68 R18",
+          "key": "t270/680 R18",
+          "form": "racing",
+          "construction": "radial",
+          "sectionWidthMm": null,
+          "treadWidthMm": 270,
+          "nominalWidthMm": null,
+          "diameterMm": 680,
+          "aspect": null,
+          "rimIn": 18,
+          "rimMm": 457.2,
+          "zr": false,
+          "above300": false,
+          "measured": {
+            "treadWidthMm": 285,
+            "overallDiameterMm": 682
+          },
+          "service": []
+        },
+        {
+          "size": "22.0x8.0 D13",
+          "key": "n203/559 D13",
+          "form": "inch",
+          "construction": "bias",
+          "sectionWidthMm": null,
+          "treadWidthMm": null,
+          "nominalWidthMm": 203,
+          "diameterMm": 559,
+          "aspect": null,
+          "rimIn": 13,
+          "rimMm": 330.2,
+          "zr": false,
+          "above300": false,
+          "measured": null,
+          "service": []
+        },
+        {
+          "size": "6.00 D13",
+          "key": "n152 D13",
+          "form": "inch",
+          "construction": "bias",
+          "sectionWidthMm": null,
+          "treadWidthMm": null,
+          "nominalWidthMm": 152,
+          "diameterMm": null,
+          "aspect": null,
+          "rimIn": 13,
+          "rimMm": 330.2,
+          "zr": false,
+          "above300": false,
+          "measured": null,
+          "service": []
+        }
+      ],
+      "sourceQuality": "official",
+      "attribution": [
+        "Synthetic attribution"
+      ]
+    }
+  ]
+}

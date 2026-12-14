@@ -49,6 +49,17 @@
                 "boltPattern": "5x114.3",
                 "hubBoreMm": 60.1,
                 "wheelDiameterIn": 17,
+                "tyres": [
+                  {
+                    "size": "225/45 R17",
+                    "service": "94W",
+                    "model": "example-make/example-tyre",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "225/45 R17"
+                  }
+                ],
                 "driveModes": [
                   {
                     "id": "normal",

@@ -214,9 +214,17 @@ public class SemanticTests
     private static IReadOnlyList<Finding> ValidateStock(Action<JsonObject> mutate) =>
         Validate((TestRegistry.Model, ModelWith(j => mutate(Gen(j, 0)["stock"]!.AsObject()))));
 
+    // Wheel checks on their own: the fixture's tyres fit only its 17-inch wheels.
+    private static IReadOnlyList<Finding> ValidateWheels(Action<JsonObject> mutate) =>
+        ValidateStock(s =>
+        {
+            s.Remove("tyres");
+            mutate(s);
+        });
+
     [Fact]
     public void Diametros_delantero_y_trasero_distintos_son_validos() =>
-        Assert.Empty(ValidateStock(s =>
+        Assert.Empty(ValidateWheels(s =>
         {
             s.Remove("wheelDiameterIn");
             s["wheelDiameterFrontIn"] = 20;
@@ -228,7 +236,7 @@ public class SemanticTests
     [InlineData("wheelDiameterRearIn")]
     public void Diametro_por_eje_junto_al_comun(string field)
     {
-        var f = Assert.Single(ValidateStock(s => s[field] = 18));
+        var f = Assert.Single(ValidateWheels(s => s[field] = 18));
         Assert.Equal("wheel-diameter", f.Code);
         Assert.Equal($"{Stock0}/{field}", f.Path);
     }
@@ -238,7 +246,7 @@ public class SemanticTests
     [InlineData("wheelDiameterRearIn")]
     public void Diametro_de_un_solo_eje(string field)
     {
-        var f = Assert.Single(ValidateStock(s =>
+        var f = Assert.Single(ValidateWheels(s =>
         {
             s.Remove("wheelDiameterIn");
             s[field] = 18;
@@ -250,7 +258,7 @@ public class SemanticTests
     [Fact]
     public void Diametros_por_eje_iguales_usan_el_comun()
     {
-        var f = Assert.Single(ValidateStock(s =>
+        var f = Assert.Single(ValidateWheels(s =>
         {
             s.Remove("wheelDiameterIn");
             s["wheelDiameterFrontIn"] = 19;
@@ -294,6 +302,237 @@ public class SemanticTests
             s.Remove("boltPattern");
             s["wheelFastening"] = "centre-lock";
         }));
+
+    private static JsonObject Fit(string size, string? model = null, string? homologation = null, string? service = null)
+    {
+        var o = new JsonObject { ["size"] = size };
+        if (service is not null) o["service"] = service;
+        if (model is not null) o["model"] = model;
+        if (homologation is not null) o["homologation"] = homologation;
+        return o;
+    }
+
+    private static void Staggered(JsonObject s)
+    {
+        s.Remove("wheelDiameterIn");
+        s.Remove("tyres");
+        s["wheelDiameterFrontIn"] = 20;
+        s["wheelDiameterRearIn"] = 21;
+    }
+
+    [Fact]
+    public void Neumaticos_por_eje_con_llantas_distintas_son_validos() =>
+        Assert.Empty(ValidateStock(s =>
+        {
+            Staggered(s);
+            s["tyresFront"] = new JsonArray(Fit("265/35 R20", "example-make/example-tyre", "N0", "99Y"));
+            s["tyresRear"] = new JsonArray(Fit("325/30 R21", service: "108Y"));
+        }));
+
+    [Fact]
+    public void Neumaticos_por_eje_con_la_misma_llanta_son_validos() =>
+        Assert.Empty(ValidateStock(s =>
+        {
+            s.Remove("tyres");
+            s["tyresFront"] = new JsonArray(Fit("225/45 R17"));
+            s["tyresRear"] = new JsonArray(Fit("255/40 R17"));
+        }));
+
+    [Theory]
+    [InlineData("tyresFront")]
+    [InlineData("tyresRear")]
+    public void Neumaticos_por_eje_junto_a_los_comunes(string field)
+    {
+        var f = Assert.Single(ValidateStock(s =>
+        {
+            s["tyresFront"] = new JsonArray(Fit("225/45 R17"));
+            s["tyresRear"] = new JsonArray(Fit("255/40 R17"));
+            if (field == "tyresFront") s.Remove("tyresRear"); else s.Remove("tyresFront");
+        }));
+        Assert.Equal(("tyre-fitment", $"{Stock0}/{field}"), (f.Code, f.Path));
+    }
+
+    [Theory]
+    [InlineData("tyresFront")]
+    [InlineData("tyresRear")]
+    public void Neumaticos_de_un_solo_eje(string field)
+    {
+        var f = Assert.Single(ValidateStock(s =>
+        {
+            s.Remove("tyres");
+            s[field] = new JsonArray(Fit("225/45 R17"));
+        }));
+        Assert.Equal(("tyre-fitment", $"{Stock0}/{field}"), (f.Code, f.Path));
+    }
+
+    [Fact]
+    public void Neumaticos_por_eje_iguales_usan_los_comunes()
+    {
+        var f = Assert.Single(ValidateStock(s =>
+        {
+            s.Remove("tyres");
+            s["tyresFront"] = new JsonArray(Fit("225/45 R17", "example-make/example-tyre"));
+            s["tyresRear"] = new JsonArray(Fit("225/45 R17", "example-make/example-tyre"));
+        }));
+        Assert.Equal(("tyre-fitment", $"{Stock0}/tyresRear"), (f.Code, f.Path));
+    }
+
+    [Theory]
+    [InlineData("225/45R17 XL")]
+    [InlineData("225/45 R17 94W")]   // the service description goes in 'service'
+    [InlineData("225/45 ZR17")]      // ZR is the 'zr' flag
+    public void Tamano_de_neumatico_no_normalizado_es_hallazgo_de_esquema(string size) =>
+        Assert.Contains(ValidateStock(s => s["tyres"]!.AsArray().Add(Fit(size))),
+            f => f.Code == "schema" && f.Path.StartsWith($"{Stock0}/tyres/2", StringComparison.Ordinal));
+
+    [Theory]
+    [InlineData("(94W)")]
+    [InlineData("94W XL")]
+    public void Servicio_mal_escrito_es_hallazgo_de_esquema(string service) =>
+        Assert.Contains(ValidateStock(s => s["tyres"]!.AsArray().Add(Fit("225/45 R17", service: service))),
+            f => f.Code == "schema" && f.Path.StartsWith($"{Stock0}/tyres/2", StringComparison.Ordinal));
+
+    [Fact]
+    public void Zr_solo_en_tamanos_radiales()
+    {
+        var f = Assert.Single(ValidateStock(s =>
+        {
+            var e = Fit("225/45 D17");
+            e["zr"] = true;
+            s["tyres"]!.AsArray().Add(e);
+        }));
+        Assert.Equal(("tyre-size", $"{Stock0}/tyres/2/zr"), (f.Code, f.Path));
+    }
+
+    [Fact]
+    public void Above300_con_zr_y_servicio_y() =>
+        Assert.Empty(ValidateStock(s =>
+        {
+            var e = Fit("225/45 R17", service: "94Y");
+            e["zr"] = true;
+            e["above300"] = true;
+            s["tyres"]!.AsArray().Add(e);
+        }));
+
+    [Theory]
+    [InlineData(true, "94W")]
+    [InlineData(false, "94Y")]
+    [InlineData(true, null)]
+    public void Above300_necesita_zr_y_servicio_y(bool zr, string? service)
+    {
+        var f = Assert.Single(ValidateStock(s =>
+        {
+            var e = Fit("225/45 R17", service: service);
+            if (zr) e["zr"] = true;
+            e["above300"] = true;
+            s["tyres"]!.AsArray().Add(e);
+        }));
+        Assert.Equal(("tyre-size", $"{Stock0}/tyres/2/above300"), (f.Code, f.Path));
+    }
+
+    [Fact]
+    public void Tamano_sin_servicio_enlaza_con_el_tamano_del_modelo() =>
+        Assert.Empty(ValidateStock(s => s["tyres"]![1]!["model"] = "example-make/example-tyre"));
+
+    [Fact]
+    public void Tamano_que_el_modelo_no_lista()
+    {
+        var f = Assert.Single(ValidateStock(s =>
+        {
+            Staggered(s);
+            s["tyresFront"] = new JsonArray(Fit("245/35 R20", "example-make/example-tyre"));
+            s["tyresRear"] = new JsonArray(Fit("325/30 R21"));
+        }));
+        Assert.Equal(("tyre-size-unlisted", $"{Stock0}/tyresFront/0/size"), (f.Code, f.Path));
+    }
+
+    [Fact]
+    public void Servicio_que_el_modelo_no_lista()
+    {
+        var f = Assert.Single(ValidateStock(s => s["tyres"]![0]!["service"] = "97W"));
+        Assert.Equal(("tyre-size-unlisted", $"{Stock0}/tyres/0/service"), (f.Code, f.Path));
+    }
+
+    [Theory]
+    [InlineData("99Y")]
+    [InlineData("95Y")]
+    public void Servicio_listado_por_el_modelo(string service) =>
+        Assert.Empty(ValidateStock(s =>
+        {
+            Staggered(s);
+            s["tyresFront"] = new JsonArray(Fit("265/35 R20", "example-make/example-tyre", service: service));
+            s["tyresRear"] = new JsonArray(Fit("325/30 R21"));
+        }));
+
+    [Fact]
+    public void Neumatico_repetido()
+    {
+        var f = Assert.Single(ValidateStock(s => s["tyres"]!.AsArray().Add(Fit("225/45 R17"))));
+        Assert.Equal(("tyre-fitment", $"{Stock0}/tyres/2"), (f.Code, f.Path));
+    }
+
+    [Fact]
+    public void Llanta_del_neumatico_distinta_de_la_de_serie()
+    {
+        var f = Assert.Single(ValidateStock(s => s["tyres"]!.AsArray().Add(Fit("225/40 R18"))));
+        Assert.Equal(("tyre-fitment", $"{Stock0}/tyres/2/size"), (f.Code, f.Path));
+        Assert.Contains("wheelDiameterIn", f.Message);
+    }
+
+    [Theory]
+    [InlineData("tyresFront", "325/30 R21")]
+    [InlineData("tyresRear", "265/35 R20")]
+    public void Llanta_del_eje_equivocado(string field, string size)
+    {
+        var findings = ValidateStock(s =>
+        {
+            Staggered(s);
+            s["tyresFront"] = new JsonArray(Fit("265/35 R20"));
+            s["tyresRear"] = new JsonArray(Fit("325/30 R21"));
+            s[field]!.AsArray().Add(Fit(size));
+        });
+        var f = Assert.Single(findings);
+        Assert.Equal(("tyre-fitment", $"{Stock0}/{field}/1/size"), (f.Code, f.Path));
+    }
+
+    [Fact]
+    public void Neumaticos_comunes_con_llantas_distintas()
+    {
+        var findings = ValidateStock(s =>
+        {
+            Staggered(s);
+            s["tyres"] = new JsonArray(Fit("265/35 R20"));
+        });
+        Assert.Contains(findings, f => f.Code == "tyre-fitment" && f.Path == $"{Stock0}/tyres/0/size");
+    }
+
+    [Fact]
+    public void Modelo_de_neumatico_desconocido()
+    {
+        var f = Assert.Single(ValidateStock(s => s["tyres"]![1]!["model"] = "example-make/no-such-tyre"));
+        Assert.Equal(("unknown-tyre-model", $"{Stock0}/tyres/1/model"), (f.Code, f.Path));
+    }
+
+    [Fact]
+    public void Sin_copia_del_indice_de_neumaticos()
+    {
+        var findings = Validate(("vendor/tyres-index.json", null));
+        var f = Assert.Single(findings);
+        Assert.Equal(("tyres-index", "vendor/tyres-index.json"), (f.Code, f.File));
+    }
+
+    [Theory]
+    [InlineData("{ \"version\": 2, \"models\": [] }")]
+    [InlineData("{ \"version\": 3, \"models\": [{ \"id\": \"example-make/example-tyre\" }] }")]
+    [InlineData("{ \"version\": 1 }")]
+    [InlineData("[")]
+    public void Copia_del_indice_de_neumaticos_ilegible(string content) =>
+        Assert.Contains(Validate(("vendor/tyres-index.json", content)), f => f.Code == "tyres-index");
+
+    [Fact]
+    public void Sin_modelos_de_neumatico_no_hace_falta_la_copia() =>
+        Assert.Empty(Validate(("vendor/tyres-index.json", null),
+            (TestRegistry.Model, ModelWith(j => Gen(j, 0)["stock"]!["tyres"]![0]!.AsObject().Remove("model")))));
 
     [Fact]
     public void Procedencia_oficial_sin_fuente()
