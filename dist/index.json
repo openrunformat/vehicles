@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T22:21:06Z",
+  "generatedAt": "2026-12-14T19:10:22Z",
   "source": "https://github.com/openrunformat/vehicles",
   "licence": "CC0-1.0",
   "models": [
@@ -1100,7 +1100,59 @@
               },
               "stock": {
                 "wheelDiameterIn": 18,
-                "wheelTorqueNm": 130
+                "wheelTorqueNm": 130,
+                "tyresFront": [
+                  {
+                    "size": "235/40 R18",
+                    "zr": true,
+                    "model": "michelin/pilot-sport-2",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "235/40 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-rosso-asimmetrico",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "235/40 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-rosso-asimmetrico",
+                    "homologation": "N5"
+                  },
+                  {
+                    "size": "235/40 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N6"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "michelin/pilot-sport-2",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-rosso-asimmetrico",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-rosso-asimmetrico",
+                    "homologation": "N5"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N6"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1120,7 +1172,59 @@
               },
               "stock": {
                 "wheelDiameterIn": 19,
-                "wheelFastening": "bolts"
+                "wheelFastening": "bolts",
+                "tyresFront": [
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "87Y",
+                    "model": "michelin/pilot-sport-cup",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N1"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "michelin/pilot-sport-cup",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N1"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1141,7 +1245,43 @@
               "stock": {
                 "wheelDiameterIn": 19,
                 "wheelFastening": "centre-lock",
-                "wheelTorqueNm": 600
+                "wheelTorqueNm": 600,
+                "tyresFront": [
+                  {
+                    "size": "245/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "89Y",
+                    "model": "michelin/pilot-sport-cup",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "245/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "93Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "325/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "101Y",
+                    "model": "michelin/pilot-sport-cup",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "325/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "105Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1163,7 +1303,43 @@
                 "wheelDiameterFrontIn": 20,
                 "wheelDiameterRearIn": 21,
                 "wheelFastening": "centre-lock",
-                "wheelTorqueNm": 600
+                "wheelTorqueNm": 600,
+                "tyresFront": [
+                  {
+                    "size": "265/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "99Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "265/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "99Y",
+                    "model": "dunlop/sport-maxx-race",
+                    "homologation": "N0"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "325/30 R21",
+                    "zr": true,
+                    "above300": true,
+                    "service": "108Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "325/30 R21",
+                    "zr": true,
+                    "above300": true,
+                    "service": "108Y",
+                    "model": "dunlop/sport-maxx-race",
+                    "homologation": "N0"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1185,7 +1361,75 @@
                 "wheelDiameterFrontIn": 20,
                 "wheelDiameterRearIn": 21,
                 "wheelFastening": "centre-lock",
-                "wheelTorqueNm": 600
+                "wheelTorqueNm": 600,
+                "tyresFront": [
+                  {
+                    "size": "265/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "99Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N2"
+                  },
+                  {
+                    "size": "265/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "99Y",
+                    "model": "michelin/pilot-sport-cup-2-r",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "265/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "99Y",
+                    "model": "dunlop/sport-maxx-race-2",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "265/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "99Y",
+                    "model": "goodyear/eagle-f1-supersport-rs",
+                    "homologation": "N0"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "325/30 R21",
+                    "zr": true,
+                    "above300": true,
+                    "service": "108Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N2"
+                  },
+                  {
+                    "size": "325/30 R21",
+                    "zr": true,
+                    "above300": true,
+                    "service": "108Y",
+                    "model": "michelin/pilot-sport-cup-2-r",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "325/30 R21",
+                    "zr": true,
+                    "above300": true,
+                    "service": "108Y",
+                    "model": "dunlop/sport-maxx-race-2",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "325/30 R21",
+                    "zr": true,
+                    "above300": true,
+                    "service": "108Y",
+                    "model": "goodyear/eagle-f1-supersport-rs",
+                    "homologation": "N0"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1206,7 +1450,17 @@
               "stock": {
                 "wheelDiameterFrontIn": 20,
                 "wheelDiameterRearIn": 21,
-                "wheelFastening": "centre-lock"
+                "wheelFastening": "centre-lock",
+                "tyresFront": [
+                  {
+                    "size": "275/35 R20"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "335/30 R21"
+                  }
+                ]
               },
               "template": "generic-track"
             }
@@ -1237,7 +1491,125 @@
               },
               "stock": {
                 "wheelDiameterIn": 18,
-                "wheelTorqueNm": 130
+                "wheelTorqueNm": 130,
+                "tyresFront": [
+                  {
+                    "size": "225/40 R18",
+                    "zr": true,
+                    "model": "bridgestone/potenza-s02-a",
+                    "homologation": "N3"
+                  },
+                  {
+                    "size": "225/40 R18",
+                    "zr": true,
+                    "model": "continental/contisportcontact-2",
+                    "homologation": "N2"
+                  },
+                  {
+                    "size": "225/40 R18",
+                    "zr": true,
+                    "model": "michelin/pilot-sport",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "225/40 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-asimmetrico",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "235/40 R18",
+                    "zr": true,
+                    "model": "michelin/pilot-sport-2",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "235/40 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-rosso-asimmetrico",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "235/40 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-rosso-asimmetrico",
+                    "homologation": "N5"
+                  },
+                  {
+                    "size": "235/40 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N6"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "285/30 R18",
+                    "zr": true,
+                    "model": "bridgestone/potenza-s02-a",
+                    "homologation": "N3"
+                  },
+                  {
+                    "size": "285/30 R18",
+                    "zr": true,
+                    "model": "continental/contisportcontact-2",
+                    "homologation": "N2"
+                  },
+                  {
+                    "size": "285/30 R18",
+                    "zr": true,
+                    "model": "michelin/pilot-sport",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "285/30 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-asimmetrico",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "bridgestone/potenza-s02-a",
+                    "homologation": "N3"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "continental/contisportcontact-2",
+                    "homologation": "N2"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "michelin/pilot-sport",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "michelin/pilot-sport-2",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-rosso-asimmetrico",
+                    "homologation": "N4"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-rosso-asimmetrico",
+                    "homologation": "N5"
+                  },
+                  {
+                    "size": "295/30 R18",
+                    "zr": true,
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N6"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1257,7 +1629,59 @@
               },
               "stock": {
                 "wheelDiameterIn": 19,
-                "wheelFastening": "bolts"
+                "wheelFastening": "bolts",
+                "tyresFront": [
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "87Y",
+                    "model": "michelin/pilot-sport-cup",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N1"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "michelin/pilot-sport-cup",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N1"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1278,7 +1702,75 @@
               "stock": {
                 "wheelDiameterIn": 19,
                 "wheelFastening": "centre-lock",
-                "wheelTorqueNm": 600
+                "wheelTorqueNm": 600,
+                "tyresFront": [
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "87Y",
+                    "model": "michelin/pilot-sport-cup",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "235/35 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N0"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "michelin/pilot-sport-cup",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "305/30 R19",
+                    "zr": true,
+                    "above300": true,
+                    "service": "102Y",
+                    "model": "pirelli/p-zero-corsa",
+                    "homologation": "N0"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1299,7 +1791,43 @@
               "stock": {
                 "wheelDiameterIn": 20,
                 "wheelFastening": "centre-lock",
-                "wheelTorqueNm": 600
+                "wheelTorqueNm": 600,
+                "tyresFront": [
+                  {
+                    "size": "245/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "245/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "91Y",
+                    "model": "dunlop/sport-maxx-race",
+                    "homologation": "N0"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "305/30 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "103Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "305/30 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "103Y",
+                    "model": "dunlop/sport-maxx-race",
+                    "homologation": "N0"
+                  }
+                ]
               },
               "template": "generic-track"
             },
@@ -1320,7 +1848,59 @@
               "stock": {
                 "wheelDiameterIn": 20,
                 "wheelFastening": "centre-lock",
-                "wheelTorqueNm": 600
+                "wheelTorqueNm": 600,
+                "tyresFront": [
+                  {
+                    "size": "245/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "95Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "245/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "95Y",
+                    "model": "michelin/pilot-sport-4-s",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "245/35 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "95Y",
+                    "model": "dunlop/sport-maxx-race-2",
+                    "homologation": "N1"
+                  }
+                ],
+                "tyresRear": [
+                  {
+                    "size": "305/30 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "103Y",
+                    "model": "michelin/pilot-sport-cup-2",
+                    "homologation": "N1"
+                  },
+                  {
+                    "size": "305/30 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "103Y",
+                    "model": "michelin/pilot-sport-4-s",
+                    "homologation": "N0"
+                  },
+                  {
+                    "size": "305/30 R20",
+                    "zr": true,
+                    "above300": true,
+                    "service": "103Y",
+                    "model": "dunlop/sport-maxx-race-2",
+                    "homologation": "N1"
+                  }
+                ]
               },
               "template": "generic-track"
             },
