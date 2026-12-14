@@ -9,9 +9,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with: { global-json-file: global.json }
       - run: dotnet test --solution tools/OrfVehicles.sln -c Release
       - run: dotnet run --project tools/OrfVehicles -c Release -- validate .
@@ -31,14 +31,25 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0, ref: main }
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with: { global-json-file: global.json }
-      - run: dotnet run --project tools/OrfVehicles -c Release -- index . --generated-at "$(git log -1 --first-parent --format=%cI -- models templates modifications schema)"
-      - name: Commit index if changed
+      # If main moves between the checkout and the push (two merges close together), start again from the latest main.
+      - name: Regenerate and commit the index
         run: |
-          git diff --quiet -- dist/ && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/index.json && git commit -m "Regenerate dist/index.json" && git push
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            dotnet run --project tools/OrfVehicles -c Release -- index . --generated-at "$(git log -1 --first-parent --format=%cI -- models templates modifications schema)"
+            git diff --quiet -- dist/ && exit 0
+            git add dist/index.json
+            git commit -m "Regenerate dist/index.json"
+            git push origin HEAD:main && exit 0
+            echo "Push rejected (attempt $attempt); trying again."
+            sleep 5
+          done
+          echo "::error::The index could not be pushed after 5 attempts."
+          exit 1
